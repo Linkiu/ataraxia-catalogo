@@ -1,0 +1,89 @@
+{
+  "version": 1797715371,
+  "carpetas": [
+    {
+      "id": 0,
+      "nombre": "El Mentalista",
+      "enlace": "https://t.me/c/2055642255/592/595"
+    },
+    {
+      "id": 2,
+      "tipo": "pelicula",
+      "nombre": "In the mouth of madness",
+      "enlace": "https://t.me/c/2055642255/568/569",
+      "portada": ""
+    },
+    {
+      "id": 3,
+      "tipo": "pelicula",
+      "nombre": "The Godfather",
+      "enlace": "https://t.me/c/2055642255/537/538",
+      "portada": ""
+    },
+    {
+      "id": 4,
+      "tipo": "serie",
+      "nombre": "Invincible",
+      "enlace": "https://t.me/c/2055642255/245/247",
+      "portada": ""
+    },
+    {
+      "id": 5,
+      "tipo": "serie",
+      "nombre": "Mr Robot",
+      "enlace": "https://t.me/c/2055642255/464/465",
+      "portada": ""
+    },
+    {
+      "id": 6,
+      "tipo": "pelicula",
+      "nombre": "The Lord of the Rings",
+      "enlace": "https://t.me/c/2055642255/766/767",
+      "portada": ""
+    },
+    {
+      "id": 7,
+      "tipo": "pelicula",
+      "nombre": "El Hobbit",
+      "enlace": "https://t.me/c/2055642255/770/771",
+      "portada": "https://play-lh.googleusercontent.com/B5m0m11lfuTO9xlh3W_1FVwYWfIaUxgD1CcNWs1dtVcwrtrt4UFNuXocDRkqlbzCOBtT=w240-h480-rw"
+    },
+    {
+      "nombre": "The woman in red",
+      "enlace": "https://t.me/c/2055642255/531/532",
+      "portada": "",
+      "tipo": "pelicula",
+      "id": 8
+    }
+  ],
+  "terabox": [
+    {
+      "id": 1,
+      "tipo": "pelicula",
+      "nombre": "Resident Evil",
+      "enlace": "https://1024terabox.com/s/1RcJ4UqXOHH-PAR8Rj4t_qw",
+      "portada": ""
+    },
+    {
+      "id": 2,
+      "tipo": "pelicula",
+      "nombre": "Underworld",
+      "enlace": "https://1024terabox.com/s/1mzqzUq7O6RZOoXzwtcX6Sw",
+      "portada": ""
+    },
+    {
+      "id": 3,
+      "tipo": "pelicula",
+      "nombre": "Misión Imposible",
+      "enlace": "https://1024terabox.com/s/1WK2TMKBLQDKthW0rcgObjQ",
+      "portada": "https://tse4.mm.bing.net/th/id/OIP.VklaeZwOHVj_lcXYHenu3wHaKS?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    },
+    {
+      "id": 4,
+      "tipo": "pelicula",
+      "nombre": "Lego Batman",
+      "enlace": "https://1024terabox.com/s/1satXXF4a8BWzpY8vT1WrWg",
+      "portada": ""
+    }
+  ]
+}
