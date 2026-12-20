@@ -1,5 +1,5 @@
 {
-  "version": 1797750591,
+  "version": 1797788599,
   "carpetas": [
     {
       "id": 0,
@@ -330,6 +330,64 @@
           "poster": "https://image.tmdb.org/t/p/original/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg",
           "_isSeries": false,
           "group": "TERROR"
+        },
+        {
+          "id": "custom_1797788333165",
+          "title": "Insidious 2",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "embedUrl": "https://vimeos.net/embed-llidklaj8u2s.html",
+          "_isSeries": false,
+          "group": "TERROR"
+        },
+        {
+          "id": "custom_1797788384569",
+          "title": "Insidious 3",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "embedUrl": "https://vimeos.net/embed-4r0j9zz009dw.html",
+          "_isSeries": false,
+          "group": "TERROR"
+        },
+        {
+          "id": "custom_1797788456769",
+          "title": "Insidious: The last key",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "embedUrl": "https://vimeos.net/embed-stysqzddhqg4.html",
+          "_isSeries": false,
+          "group": "TERROR"
+        },
+        {
+          "id": "custom_1797788526174",
+          "title": "Insidious: The red door",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "embedUrl": "https://vimeos.net/embed-z50jtvukbfiq.html",
+          "_isSeries": false,
+          "group": "TERROR"
+        },
+        {
+          "id": "custom_1797788579072",
+          "title": "Insidious: Out of the Further",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "embedUrl": "https://vimeos.net/embed-n74ixjw4gkhz.html"
         }
       ]
     },
@@ -3701,7 +3759,9 @@
               "duration": "",
               "poster": "",
               "info": "",
-              "embedUrl": "https://vimeos.net/embed-oupdwtawv9ol.html"
+              "embedUrl": "https://vimeos.net/embed-oupdwtawv9ol.html",
+              "_isSeries": false,
+              "group": "Acción · Depredador"
             },
             {
               "id": "custom_1797750278544",
