@@ -1757,16 +1757,21 @@ function setContinueItem(m) {
   refreshCWSet();
   dirty = true;
 }
-function advanceContinueItem(m) {
+function clearContinueItem(m) {
   if (!m) return;
-  const sk = scopeMap.get(m) || m.show || m.group || itemKey(m);
-  if (!sk) return;
+  const mk = itemKey(m);
+  const sk = scopeMap.get(m) || m.show || m.group || mk;
   const cw = loadCW();
-  const nx = nextOf(m); if (nx) cw[sk] = itemKey(nx);
-  else delete cw[sk];
-  store.set('ataraxia_cw', cw);
-  refreshCWSet();
-  dirty = true;
+  let changed = false;
+  if (sk && cw[sk] === mk) { delete cw[sk]; changed = true; }
+  for (const k of Object.keys(cw)) {
+    if (cw[k] === mk) { delete cw[k]; changed = true; }
+  }
+  if (changed) {
+    store.set('ataraxia_cw', cw);
+    refreshCWSet();
+    dirty = true;
+  }
 }
 function nodeHasCW(node) {
   if (!node || !cwSetCache.size) return false;
@@ -1860,11 +1865,9 @@ function setSeen(m, seen) {
   const mk = itemKey(m);
   store.set('seen:' + mk, seen);
   if (m.id && m.id !== mk) store.set('seen:' + m.id, seen);
-  if (seen) {
-    savePos(m.id, 0);
-    if (store.get('seguir', []).includes(m.id)) keepWatching(m, nextOf(m));
-    if (cwSetCache.has(mk)) advanceContinueItem(m);
-  }
+  savePos(m.id, 0);
+  if (seen && store.get('seguir', []).includes(m.id)) keepWatching(m, nextOf(m));
+  clearContinueItem(m);
   dirty = true;
 }
 
