@@ -85,6 +85,8 @@
   .check{position:absolute;top:8px;right:8px;z-index:2;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#3ecf8e;color:#04150d;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.5)}
   .cw-badge{position:absolute;top:10px;left:10px;z-index:4;padding:4px 9px;border-radius:999px;background:#7c3aed;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.3px;box-shadow:0 4px 12px rgba(0,0,0,.55);pointer-events:none;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
   body.tv .cw-badge{box-shadow:none;background:#6d28d9;font-size:.76rem;padding:5px 11px}
+  #adblock-btn{height:42px;padding:0 12px;border-radius:999px;background:rgba(15,13,24,.82);color:#86efac;border:1px solid rgba(134,239,172,.38);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  #adblock-btn.off{color:#fca5a5;border-color:rgba(252,165,165,.38)}
   #fs-next{height:42px;padding:0 14px;border-radius:999px;background:rgba(15,13,24,.82);color:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
   .progress{position:absolute;left:0;right:0;bottom:0;z-index:4;height:4px;background:rgba(255,255,255,.22)}
   .progress i{display:block;height:100%;background:#c99bff}
@@ -1916,6 +1918,8 @@ function clearPlayer() {
 
 // false = reproductor de Drive (funciona siempre). true = intenta video directo (puede no cargar)
 const DIRECTO = false;
+let adBlockEnabled = store.get('ataraxia_adblock', true);
+try { window.open = () => null; } catch (e) {}
 
 function openDrive(fileId, okruId, embedUrl, videoUrl, restart) {
   clearPlayer();
@@ -1993,6 +1997,9 @@ function openDrive(fileId, okruId, embedUrl, videoUrl, restart) {
     frame.setAttribute('allowfullscreen', 'true');
     frame.referrerPolicy = "no-referrer-when-downgrade";
     
+    if ((embedUrl || okruId) && adBlockEnabled) {
+      frame.sandbox = "allow-scripts allow-same-origin allow-forms allow-presentation allow-fullscreen";
+    }
     if (embedUrl) {
       frame.src = embedUrl;
     } else if (okruId) {
@@ -2068,6 +2075,18 @@ function attachPlayerControls(v) {
       play(curNx, false);
     };
     hud.appendChild(nextHudBtn);
+  }
+  if (!v && curItem && (curItem.embedUrl || curItem.okru)) {
+    const abBtn = el('button', adBlockEnabled ? '' : 'off', adBlockEnabled ? '🛡 ON' : '🛡 OFF');
+    abBtn.id = 'adblock-btn';
+    abBtn.title = 'Bloqueador de redirecciones y pop-ups';
+    abBtn.onclick = e => {
+      e.stopPropagation();
+      adBlockEnabled = !adBlockEnabled;
+      store.set('ataraxia_adblock', adBlockEnabled);
+      play(curItem, false);
+    };
+    hud.appendChild(abBtn);
   }
 
   let hideTimer = null;
