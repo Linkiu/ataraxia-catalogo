@@ -1411,6 +1411,16 @@ function pintarNav() {
 }
 
 // Intercala las categorías: una de cada una, para que no salga solo Marvel
+let homenajeMostrado = false;
+function buscarHomenajeClint() {
+  for (const c of collections) {
+    const fols = c.folders || [];
+    const idx = fols.findIndex(f => /clint\s*eastwood/i.test(f.name || ''));
+    if (idx >= 0) return { c, f: fols[idx], i: idx, homenaje: true };
+  }
+  return null;
+}
+
 function listaDestacados() {
   const grupos = collections.map(c => [
     ...listaPeliculas().filter(x => x.c === c),
@@ -1419,14 +1429,19 @@ function listaDestacados() {
   const out = [];
   const max = Math.max(0, ...grupos.map(g => g.length));
   for (let i = 0; i < max; i++) grupos.forEach(g => out.push(g[(i + turn) % g.length]));
+  if (!homenajeMostrado) {
+    const hom = buscarHomenajeClint();
+    if (hom) out.unshift(hom);
+  }
   return out;
 }
 
-let destacados = [], numDestacado = 0, pedido = 0;
+let destacados = [], numDestacado = 0, pedido = 0, destacadoSeg = 0;
 const pantallaAncha = window.matchMedia('(min-width:900px)');
 if (pantallaAncha.addEventListener) pantallaAncha.addEventListener('change', () => { if (shown === 'home') home(); });
 const fondosSerie = {};
-async function fondoDe(m, f) {
+async function fondoDe(m, f, homenaje) {
+  if (homenaje) return '';
   if (m) { const d = await getMeta(m).catch(() => null); return (d && d.Backdrop) || ''; }
   if (!TMDB_TOKEN) return '';
   if (!(f.name in fondosSerie)) {
@@ -1440,28 +1455,29 @@ async function fondoDe(m, f) {
 async function pintarDestacado() {
   const cont = document.querySelector('.destacado');
   if (!cont || !destacados.length) return;
-  const { c, m, f, i } = destacados[numDestacado % destacados.length];
+  const item = destacados[numDestacado % destacados.length];
+  const { c, m, f, i, homenaje } = item;
   const hero = cont.querySelector('.hero'), panel = cont.querySelector('.panel');
   const primera = !hero.firstChild;
   const esPrimeraVez = primera && !cont.dataset.listo;
   const turnoPedido = ++pedido;
   const img = el('img'); img.alt = '';
   const textos = () => {
-    panel.querySelector('small').textContent = c.name;
+    panel.querySelector('small').textContent = homenaje ? `HOMENAJE · ${c.name}` : c.name;
     panel.querySelector('h2').textContent = m ? m.title : f.name;
     const [ver, det] = panel.querySelectorAll('button');
-    ver.onclick = () => m ? play(m, false) : openCollection(c, true, [i]);
-    det.onclick = () => m ? openSheet(m) : openCollection(c, true, [i]);
+    ver.onclick = () => (m && !homenaje) ? play(m, false) : openCollection(c, true, [i]);
+    det.onclick = () => (m && !homenaje) ? openSheet(m) : openCollection(c, true, [i]);
     panel.classList.remove('cambiando');
   };
   if (esPrimeraVez) { cont.dataset.listo = '1'; textos(); }
   // En pantalla ancha se usa la imagen horizontal; si no hay, la portada
-  const fondo = pantallaAncha.matches ? await Promise.race([fondoDe(m, f), new Promise(r => setTimeout(r, 4000, ''))]) : '';
+  const fondo = pantallaAncha.matches ? await Promise.race([fondoDe(m, f, homenaje), new Promise(r => setTimeout(r, 4000, ''))]) : '';
   if (turnoPedido !== pedido || !cont.isConnected) return;
   if (fondo) img.src = fondo;
   else {
     if (pantallaAncha.matches) img.className = 'vertical';
-    if (m) fillPoster(m, img, true);
+    if (m && !homenaje) fillPoster(m, img, true);
     else img.src = f.cover || (f.folders && f.folders[0] && f.folders[0].cover) || svgPoster(f.name);
   }
   hero.appendChild(img);
@@ -1527,7 +1543,20 @@ setInterval(() => {
   if (document.hidden || shown !== 'home' || tab !== 'inicio' || sheet.style.display === 'block' || fs.style.display === 'flex') return;
   if (Date.now() - ultimoUso < 8000) return;
   segundos++;
-  if (segundos % 6 === 0) { numDestacado++; pintarDestacado(); }
+  destacadoSeg++;
+  const actualDest = destacados.length ? destacados[numDestacado % destacados.length] : null;
+  const limiteDest = (actualDest && actualDest.homenaje) ? 30 : 6;
+  if (destacadoSeg >= limiteDest) {
+    destacadoSeg = 0;
+    if (actualDest && actualDest.homenaje) {
+      homenajeMostrado = true;
+      destacados.shift();
+      numDestacado = 0;
+    } else {
+      numDestacado++;
+    }
+    pintarDestacado();
+  }
   if (segundos % 4 === 0) {
     const visibles = [...document.querySelectorAll('.fila')].filter(x => {
       const r = x.getBoundingClientRect();
