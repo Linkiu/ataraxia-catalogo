@@ -1,5 +1,5 @@
 {
-  "version": 1798059832,
+  "version": 1798063082,
   "carpetas": [
     {
       "id": 0,
@@ -13311,7 +13311,43 @@
               "poster": "",
               "info": "",
               "blurEp": false,
-              "okru": "16344835033802"
+              "okru": "16344835033802",
+              "group": "Acción · Clint Eastwood"
+            },
+            {
+              "id": "custom_1798062782050",
+              "title": "Por un Puñado de Dólares",
+              "imdb": "",
+              "year": "",
+              "duration": "",
+              "poster": "",
+              "info": "",
+              "blurEp": false,
+              "okru": "14959590574830",
+              "group": "Acción · Clint Eastwood"
+            },
+            {
+              "id": "custom_1798062866667",
+              "title": "Por unos Dólares Mas",
+              "imdb": "",
+              "year": "",
+              "duration": "",
+              "poster": "",
+              "info": "",
+              "blurEp": false,
+              "okru": "43145038351",
+              "group": "Acción · Clint Eastwood"
+            },
+            {
+              "id": "custom_1798063064209",
+              "title": "El Jinete Palido",
+              "imdb": "",
+              "year": "",
+              "duration": "",
+              "poster": "",
+              "info": "",
+              "blurEp": false,
+              "okru": "3737219500724"
             }
           ]
         }
