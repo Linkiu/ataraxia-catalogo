@@ -282,6 +282,37 @@
   .grid .card,.fila .card{animation:none}
   .thumb img.cargada{animation:aparece .6s ease}
   @keyframes aparece{from{opacity:0}}
+
+  /* ===== Pantallas anchas (PC y TV) ===== */
+  @media(min-width:900px){
+    header{padding-bottom:28px}
+    main{padding-bottom:50px}
+    body #nav,body.tv #nav{top:12px;bottom:auto;left:auto;right:max(24px,calc(50% - 550px));width:440px;margin:0}
+    body.tv #nav{left:calc(50% - 220px);right:auto}
+    .destacado .hero::after{display:none}
+    body #grid .card,body #grid .tile,body #grid button{scroll-margin-top:100px}
+    .destacado{display:block;position:relative;height:clamp(340px,62vh,560px);border-radius:28px;overflow:hidden;background:#000}
+    .destacado .hero{position:absolute;inset:0;max-width:none;aspect-ratio:auto;border-radius:0;background:#000}
+    .destacado .hero img{object-fit:cover;object-position:center 25%}
+    /* sin imagen horizontal: la portada completa a la derecha */
+    .destacado .hero img.vertical{left:auto;right:5%;width:auto;height:100%;aspect-ratio:2/3;object-fit:cover}
+    .destacado::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.7) 30%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 45%)}
+    .destacado .panel{position:absolute;z-index:2;left:44px;bottom:40px;width:44%;max-width:520px;margin:0;padding:0;background:none;border:0;text-align:left}
+    .destacado .panel small{font-size:.85rem;color:var(--tit)}
+    .destacado .panel h2{font-size:clamp(2rem,3.4vw,3.2rem);color:#fff;margin:8px 0 18px}
+    .destacado .panel div{justify-content:flex-start;gap:12px}
+    .destacado .panel button{padding:11px 26px;font-size:1rem}
+  }
+  /* PC: el menú se queda arriba de la página, no sigue al desplazar */
+  @media(min-width:900px){body:not(.tv) #nav{position:absolute}}
+  /* PC: menú integrado junto al logo, sin caja */
+  @media(min-width:900px){
+    body:not(.tv) #nav{top:18px;right:max(20px,calc(50% - 550px));width:auto;gap:6px;padding:0;background:none;border:0}
+    body:not(.tv) #nav button{flex:none;flex-direction:row;gap:8px;padding:10px 16px;border-radius:999px;font-size:.95rem}
+    body:not(.tv) #nav button:hover{color:var(--txt)}
+    body:not(.tv) #nav button.on{color:var(--oro);background:#000}
+    body:not(.tv) #nav svg{width:19px;height:19px}
+  }
 </style>
 </head>
 <body>
@@ -961,6 +992,7 @@ async function fetchTMDB(m) {
     Actors: cast.slice(0, 4).map(a => a.name).join(', '),
     Plot: det.overview || '',
     Poster: det.poster_path ? `https://image.tmdb.org/t/p/w500${det.poster_path}` : 'N/A',
+    Backdrop: det.backdrop_path ? `https://image.tmdb.org/t/p/w1280${det.backdrop_path}` : '',
     imdbRating: det.vote_average ? det.vote_average.toFixed(1) : ''
   };
 }
@@ -969,7 +1001,7 @@ async function getMeta(m) {
   if ((!OMDB_KEY && !TMDB_TOKEN) || !m || m._isSeries) return null;
   const key = omdbKey(m);
   if (!key) return null;
-  if (cache[key] && (cache[key]._tmdb || !TMDB_TOKEN)) {
+  if (cache[key] && (!TMDB_TOKEN || (cache[key]._tmdb && cache[key].Backdrop !== undefined))) {
     if (!cache[key]._es && cache[key].Plot && cache[key].Plot !== 'N/A') {
       cache[key].Plot = await translateText(cache[key].Plot, 'en', 'es');
       cache[key]._es = true;
@@ -1388,17 +1420,30 @@ function listaDestacados() {
   return out;
 }
 
-let destacados = [], numDestacado = 0;
-function pintarDestacado() {
+let destacados = [], numDestacado = 0, pedido = 0;
+const pantallaAncha = window.matchMedia('(min-width:900px)');
+if (pantallaAncha.addEventListener) pantallaAncha.addEventListener('change', () => { if (shown === 'home') home(); });
+const fondosSerie = {};
+async function fondoDe(m, f) {
+  if (m) { const d = await getMeta(m).catch(() => null); return (d && d.Backdrop) || ''; }
+  if (!TMDB_TOKEN) return '';
+  if (!(f.name in fondosSerie)) {
+    const r = await fetch('https://api.themoviedb.org/3/search/tv?language=es-MX&query=' + encodeURIComponent(f.name), { headers: { Authorization: `Bearer ${TMDB_TOKEN}` } }).then(x => x.json()).catch(() => null);
+    const hit = r && r.results && r.results[0];
+    if (!r) return '';
+    fondosSerie[f.name] = hit && hit.backdrop_path ? 'https://image.tmdb.org/t/p/w1280' + hit.backdrop_path : '';
+  }
+  return fondosSerie[f.name];
+}
+async function pintarDestacado() {
   const cont = document.querySelector('.destacado');
   if (!cont || !destacados.length) return;
   const { c, m, f, i } = destacados[numDestacado % destacados.length];
   const hero = cont.querySelector('.hero'), panel = cont.querySelector('.panel');
   const primera = !hero.firstChild;
+  const esPrimeraVez = primera && !cont.dataset.listo;
+  const turnoPedido = ++pedido;
   const img = el('img'); img.alt = '';
-  if (m) fillPoster(m, img, true);
-  else img.src = f.cover || (f.folders && f.folders[0] && f.folders[0].cover) || svgPoster(f.name);
-  hero.appendChild(img);
   const textos = () => {
     panel.querySelector('small').textContent = c.name;
     panel.querySelector('h2').textContent = m ? m.title : f.name;
@@ -1407,7 +1452,17 @@ function pintarDestacado() {
     det.onclick = () => m ? openSheet(m) : openCollection(c, true, [i]);
     panel.classList.remove('cambiando');
   };
-  if (primera) textos();
+  if (esPrimeraVez) { cont.dataset.listo = '1'; textos(); }
+  // En pantalla ancha se usa la imagen horizontal; si no hay, la portada
+  const fondo = pantallaAncha.matches ? await Promise.race([fondoDe(m, f), new Promise(r => setTimeout(r, 4000, ''))]) : '';
+  if (turnoPedido !== pedido || !cont.isConnected) return;
+  if (fondo) img.src = fondo;
+  else {
+    if (pantallaAncha.matches) img.className = 'vertical';
+    if (m) fillPoster(m, img, true);
+    else img.src = f.cover || (f.folders && f.folders[0] && f.folders[0].cover) || svgPoster(f.name);
+  }
+  hero.appendChild(img);
   // La portada nueva entra solo cuando ya cargó, fundiéndose sobre la anterior
   let hecho = false;
   const mostrar = () => {
@@ -1506,7 +1561,7 @@ function moverFoco(tecla, root) {
     if (!filas.has(k)) filas.set(k, []);
     filas.get(k).push(x);
   });
-  const altura = ([k, v]) => k === $('nav') ? (isTV ? -1e9 : 1e9) : v[0].getBoundingClientRect().top;
+  const altura = ([k, v]) => k === $('nav') ? (isTV || pantallaAncha.matches ? -1e9 : 1e9) : v[0].getBoundingClientRect().top;
   const orden = [...filas].sort((a, b) => altura(a) - altura(b)).map(x => x[1]);
   const f = orden.findIndex(v => v.includes(actual));
   const col = orden[f].indexOf(actual);
@@ -1627,7 +1682,7 @@ function openSheet(m, push = true) {
     <div class="btns">
       <button id="play">${resumed ? "▶ Reanudar" : "▶ Reproducir"}</button>
       ${resumed ? '<button id="restart" class="sec">↺ Empezar desde el inicio</button>' : ''}
-      ${m.next ? `<button id="nextBtn" class="sec">⏭ Siguiente: ${m.next.title}</button>` : ''}
+      ${nextOf(m) ? `<button id="nextBtn" class="sec">⏭ Siguiente: ${nextOf(m).title}</button>` : ''}
       <button id="seen" class="sec">${(isSeen(itemKey(m)) || isSeen(m.id)) ? '✕ Quitar marca de visto' : '✓ Marcar como visto'}</button>
     </div>
     <p></p>
@@ -1637,7 +1692,7 @@ function openSheet(m, push = true) {
   $('close').onclick = closeSheet;
   $('play').onclick = () => play(m, false);
   if (resumed) $('restart').onclick = () => play(m, true);
-  if (m.next && $('nextBtn')) $('nextBtn').onclick = () => { setSeen(m, true); play(m.next, false); };
+  if (nextOf(m) && $('nextBtn')) $('nextBtn').onclick = () => { setSeen(m, true); play(nextOf(m), false); };
   $('seen').onclick = () => { const cur = isSeen(itemKey(m)) || isSeen(m.id); setSeen(m, !cur); openSheet(m, false); };
   sheet.style.display = "block";
   sheet.scrollTop = 0;
@@ -1673,14 +1728,26 @@ const store = {
 let dirty = false;      // hay marcas nuevas por dibujar
 
 // --- Índice jerárquico, Siguiente capítulo/película y Continuar viendo ---
-const itemKey = m => m ? (m._key || (m._key = String(m.id || m.okru || m.embedUrl || m.videoUrl || m.teraUrl || m.title || ''))) : '';
+const nextMap = new WeakMap();
+const scopeMap = new WeakMap();
+const keyMap = new WeakMap();
+const nextOf = m => (m && (nextMap.get(m) || m.next)) || null;
+const itemKey = m => {
+  if (!m) return '';
+  let k = keyMap.get(m);
+  if (!k) {
+    k = String(m.id || m.okru || m.embedUrl || m.videoUrl || m.teraUrl || m.title || '');
+    keyMap.set(m, k);
+  }
+  return k;
+};
 const loadCW = () => store.get('ataraxia_cw', {});
 let cwSetCache = new Set(Object.values(loadCW()));
 function refreshCWSet() { cwSetCache = new Set(Object.values(loadCW())); }
 function setContinueItem(m) {
   if (!m) return;
   const k = itemKey(m);
-  const sk = m._seriesKey || m.show || m.group || k;
+  const sk = scopeMap.get(m) || m.show || m.group || k;
   if (!k || !sk) return;
   const cw = loadCW();
   cw[sk] = k;
@@ -1690,10 +1757,10 @@ function setContinueItem(m) {
 }
 function advanceContinueItem(m) {
   if (!m) return;
-  const sk = m._seriesKey || m.show || m.group || itemKey(m);
+  const sk = scopeMap.get(m) || m.show || m.group || itemKey(m);
   if (!sk) return;
   const cw = loadCW();
-  if (m.next) cw[sk] = itemKey(m.next);
+  const nx = nextOf(m); if (nx) cw[sk] = itemKey(nx);
   else delete cw[sk];
   store.set('ataraxia_cw', cw);
   refreshCWSet();
@@ -1724,12 +1791,12 @@ function indexCatalog() {
       const chainList = [];
       fols.forEach(sub => {
         (sub.movies || []).forEach(m => {
-          m._seriesKey = scopeKey;
+          scopeMap.set(m, scopeKey);
           itemKey(m);
           chainList.push(m);
         });
       });
-      chainList.forEach((m, idx) => { m.next = chainList[idx + 1] || null; });
+      chainList.forEach((m, idx) => { nextMap.set(m, chainList[idx + 1] || null); });
     } else {
       fols.forEach(sub => {
         const subKey = `${scopeKey}::${sub.name || ''}`;
@@ -1738,9 +1805,9 @@ function indexCatalog() {
     }
     if (movs.length) {
       movs.forEach((m, idx) => {
-        m._seriesKey = scopeKey;
+        scopeMap.set(m, scopeKey);
         itemKey(m);
-        m.next = movs[idx + 1] || null;
+        nextMap.set(m, movs[idx + 1] || null);
       });
     }
   };
@@ -1749,9 +1816,9 @@ function indexCatalog() {
       (c.folders || []).forEach(f => {
         const list = nodeMoviesFlat(f);
         list.forEach((m, idx) => {
-          m._seriesKey = `tg::${f.name}`;
+          scopeMap.set(m, `tg::${f.name}`);
           itemKey(m);
-          m.next = list[idx + 1] || null;
+          nextMap.set(m, list[idx + 1] || null);
         });
       });
       return;
@@ -1760,9 +1827,9 @@ function indexCatalog() {
       (c.folders || []).forEach(f => {
         const list = nodeMoviesFlat(f);
         list.forEach((m, idx) => {
-          m._seriesKey = `tera::${f.name}`;
+          scopeMap.set(m, `tera::${f.name}`);
           itemKey(m);
-          m.next = list[idx + 1] || null;
+          nextMap.set(m, list[idx + 1] || null);
         });
       });
       return;
@@ -1793,7 +1860,7 @@ function setSeen(m, seen) {
   if (m.id && m.id !== mk) store.set('seen:' + m.id, seen);
   if (seen) {
     savePos(m.id, 0);
-    if (store.get('seguir', []).includes(m.id)) keepWatching(m, m.next);
+    if (store.get('seguir', []).includes(m.id)) keepWatching(m, nextOf(m));
     if (cwSetCache.has(mk)) advanceContinueItem(m);
   }
   dirty = true;
@@ -1875,7 +1942,7 @@ function openDrive(fileId, okruId, embedUrl, videoUrl, restart) {
         finished = true;
         if (m) setSeen(m, true);
         else store.set('seen:' + id, true);
-        keepWatching(m, m && m.next);
+        keepWatching(m, nextOf(m));
       };
       keepWatching(m, m);
       v.ondurationchange = () => { if (v.duration) store.set('dur:' + id, v.duration); };
@@ -1883,7 +1950,7 @@ function openDrive(fileId, okruId, embedUrl, videoUrl, restart) {
         if (v.duration && v.currentTime / v.duration > 0.92) finish();
         if (Math.abs(v.currentTime - last) >= 5) { last = v.currentTime; savePos(id, last); }
       };
-      v.onended = () => { finish(); savePos(id, 0); if (m.next) offerNext(m.next); };
+      v.onended = () => { finish(); savePos(id, 0); const nx = nextOf(m); if (nx) offerNext(nx); };
       // Si se corta, vuelve a cargar y sigue donde iba
       let tries = 0;
       v.onplaying = () => { tries = 0; };
@@ -1989,15 +2056,16 @@ function attachPlayerControls(v) {
   fsBtn.title = isFullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa';
   fsBtn.onclick = e => { e.stopPropagation(); toggleFullscreen(); resetHudTimer(); };
   const curItem = allMovies.find(x => itemKey(x) === current || x.id === current);
-  if (curItem && curItem.next) {
+  const curNx = nextOf(curItem);
+  if (curItem && curNx) {
     const nextHudBtn = el('button', '', '⏭ Siguiente');
     nextHudBtn.id = 'fs-next';
-    nextHudBtn.title = curItem.next.title || 'Siguiente';
+    nextHudBtn.title = curNx.title || 'Siguiente';
     nextHudBtn.onclick = e => {
       e.stopPropagation();
       setSeen(curItem, true);
-      advanced = itemKey(curItem.next);
-      play(curItem.next, false);
+      advanced = itemKey(curNx);
+      play(curNx, false);
     };
     hud.appendChild(nextHudBtn);
   }
@@ -2472,14 +2540,12 @@ async function syncStaticFromGitHub() {
     collections.length = 0;
     collections.push(...data.collections, ...teraAndTg);
     data.collections.forEach(c => {
-      (c.movies || []).forEach(m => {
-        if (!allMovies.some(x => x.id === m.id)) allMovies.push(m);
-        if (Array.isArray(m.children)) m.children.forEach(ch => { if (!allMovies.some(x => x.id === ch.id)) allMovies.push(ch); });
+      nodeMoviesFlat(c).forEach(m => {
+        const mk = itemKey(m);
+        if (!allMovies.some(x => itemKey(x) === mk)) allMovies.push(m);
       });
-      (c.folders || []).forEach(f => (f.movies || []).forEach(m => {
-        if (!allMovies.some(x => x.id === m.id)) allMovies.push(m);
-      }));
     });
+    indexCatalog();
     if (shown === 'home') home();
   } catch (e) {}
 }
