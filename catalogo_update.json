@@ -1,5 +1,5 @@
 {
-  "version": 1798045009,
+  "version": 1798049438,
   "carpetas": [
     {
       "id": 0,
@@ -298,6 +298,16 @@
           "info": "Después de los devastadores eventos de Infinity War, los Vengadores restantes se reúnen para revertir las acciones de Thanos.",
           "poster": "",
           "group": "MARVEL"
+        },
+        {
+          "id": "1RMT3isN8dSAo-yoMrSllfbffTC9ZnVmm",
+          "title": "Avengers Doomsday",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "blurEp": false
         }
       ]
     },
@@ -393,25 +403,29 @@
               "id": "txt_1798044953479_0",
               "title": "El Conjuro",
               "embedUrl": "https://vimeos.net/embed-o7kj1vz9hkbb.html",
-              "poster": ""
+              "poster": "",
+              "group": "TERROR · El Conjuro"
             },
             {
               "id": "txt_1798044953479_1",
               "title": "El Conjuro 2",
               "embedUrl": "https://vimeos.net/embed-c7b5ase9682n.html",
-              "poster": ""
+              "poster": "",
+              "group": "TERROR · El Conjuro"
             },
             {
               "id": "txt_1798044953479_2",
               "title": "El Conjuro 3: El diablo me obligó a hacerlo",
               "embedUrl": "https://vimeos.net/embed-c7d2oqp83sx9.html",
-              "poster": ""
+              "poster": "",
+              "group": "TERROR · El Conjuro"
             },
             {
               "id": "txt_1798044953479_3",
               "title": "El Conjuro 4: Últimos ritos",
               "embedUrl": "https://vimeos.net/embed-pazypz5yf1vk.html",
-              "poster": ""
+              "poster": "",
+              "group": "TERROR · El Conjuro"
             }
           ]
         }
@@ -11612,6 +11626,1436 @@
                   "blurEp": true,
                   "poster": "https://image.tmdb.org/t/p/w500/3xWqI8U11wwnC0ApqQI5qFLAvg.jpg",
                   "group": "SERIES · The Walking Dead · Temporada 11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "El Mentalista",
+          "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+          "cover": "https://i.pinimg.com/736x/d6/68/06/d66806f644aa585b05c18b5e95f0d4a3.jpg",
+          "film": false,
+          "blurEpisodes": true,
+          "movies": [],
+          "folders": [
+            {
+              "name": "Temporada 1",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_0_0",
+                  "title": "Piloto",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-2fsw9mwikd16.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_1",
+                  "title": "Pelo rojo y cinta plateada.",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-xeebhhy823ay.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_2",
+                  "title": "Marea roja",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-p6jk6ayknyfj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_3",
+                  "title": "Damas de rojo",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-fsuporjao9jp.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_4",
+                  "title": "Secuoya roja",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-sbuq500fsmp8.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_5",
+                  "title": "Mano roja",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-1lcw7yikmote.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_6",
+                  "title": "Visión roja",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-9ha8e4zkfz21.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_7",
+                  "title": "La delgada línea roja",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-3ev0x93cdhin.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_8",
+                  "title": "Rojo fuego",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-jf45rpikr4yd.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_9",
+                  "title": "Aulas rojas",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-wi3sgcdv35u6.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_10",
+                  "title": "Los amigos de Red John",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-rp0hqp6tqx99.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_11",
+                  "title": "Maleficio rojo",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-w6hdwh88mjo1.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_12",
+                  "title": "Pintado en rojo",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-o3x651fil9jc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_13",
+                  "title": "Casanova carmesí",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-s9410eqg3moq.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_14",
+                  "title": "Fiebre escarlata",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-x6rzzudwuygd.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_15",
+                  "title": "Inyectado en sangre",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-pq4ijp6tgrsp.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_16",
+                  "title": "Rojo corporativo",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-d3vgg10pe3er.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_17",
+                  "title": "Fécula roja",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-g26xcbvj2rgb.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_18",
+                  "title": "Una docena de rosas rojas",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-a6n5wycy8sp0.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_19",
+                  "title": "Salsa roja",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-gz6k8atdu1cu.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_20",
+                  "title": "La pantera roja",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-6ktyplkv3ocs.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_21",
+                  "title": "Hermanos de sangre",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-8qkoulyz24hs.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                },
+                {
+                  "id": "txt_1798046742249_0_22",
+                  "title": "Tras la pista de Red John",
+                  "epLabel": "CAP. 23",
+                  "embedUrl": "https://vimeos.net/embed-0u1dp2ntexf1.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/gs7BTjvDXFwASiN9XGzFihGPWx0.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 1"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 2",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_1_0",
+                  "title": "Redención",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-d7t8zv9e7icb.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_1",
+                  "title": "La letra escarlata",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-d1a59e6a1eq6.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_2",
+                  "title": "Placa roja",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-3asdn7jksts8.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_3",
+                  "title": "Amenaza roja",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-uodsg1s0grur.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_4",
+                  "title": "Miedo rojo",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-59m27nam71hj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_5",
+                  "title": "Oro negro, sangre roja",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-vh7yd13ngvvt.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_6",
+                  "title": "Toros rojos",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-5y7k31qh2f9e.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_7",
+                  "title": "Secretaria roja",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-loisagxtghpg.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_8",
+                  "title": "Más valioso que un rubí",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-j34f9layknus.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_9",
+                  "title": "Lanzando fuego",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-6xx034kz9fwn.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_10",
+                  "title": "De color de rosa",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-szdgf0etv1p0.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_11",
+                  "title": "Corazón sangrante",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-zxylmzowvjmz.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_12",
+                  "title": "Línea roja",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-t5ja3ja48rzb.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_13",
+                  "title": "Sangre nuestra, sangre ajena",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-d7sstvpf7md5.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_14",
+                  "title": "Señuelo rojo",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-j7cymiq8mjdu.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_15",
+                  "title": "Código rojo",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-yrnh7themifg.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_16",
+                  "title": "La caja roja",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-c93prvq086se.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_17",
+                  "title": "Agua roja",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-6qcucoyidz7s.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_18",
+                  "title": "Dinero de sangre",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-c7dj45depk6r.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_19",
+                  "title": "Rojo por los cuatro costados",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-tzsu2843089m.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_20",
+                  "title": "21-18-11-18",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-kil6rw5jugzd.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_21",
+                  "title": "Carta roja",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-a2e1fw3wlp0w.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                },
+                {
+                  "id": "txt_1798046742249_1_22",
+                  "title": "Cielo rojo al amanecer",
+                  "epLabel": "CAP. 23",
+                  "embedUrl": "https://vimeos.net/embed-3zlt97os45m9.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/7bAwr7PAW0ynlnHfni5HaSzl7ci.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 2"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 3",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_2_0",
+                  "title": "Cielo rojo al anochecer",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-eeq2caauf0td.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_1",
+                  "title": "Sangre falsa",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-4v9dio6vfkb3.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_2",
+                  "title": "Con sangre en las manos",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-ftohg3k61j9y.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_3",
+                  "title": "Alfombra roja",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-69ru09dqpxp0.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_4",
+                  "title": "Caballos rojos",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-cc7mz82ahjoq.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_5",
+                  "title": "Chanel rosa",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-vwxo5lkb8suc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_6",
+                  "title": "Al rojo vivo",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-rc8ylgxu617i.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_7",
+                  "title": "Bola de fuego",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-vlohevrs2pl7.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_8",
+                  "title": "Luna roja",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-08lcdfnzmmu6.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_9",
+                  "title": "Duendecillo rojo",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-zagaixkerdfc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_10",
+                  "title": "Combate sangriento",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-1p7tzctlsasd.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_11",
+                  "title": "Sabuesos rojos",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-lu995tr6rmwd.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_12",
+                  "title": "Alerta roja",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-qubwe8xmki1w.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_13",
+                  "title": "Sangre por sangre",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-ttjv7k0c25od.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_14",
+                  "title": "Oro rojo",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-w9kbd7d078ic.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_15",
+                  "title": "Reina roja",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-g62o19hc37e7.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_16",
+                  "title": "Torrente sanguíneo",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-mbslf8f62pi0.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_17",
+                  "title": "La milla roja",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-1n3i70f6rtdy.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_18",
+                  "title": "Todas las rosas tienen espinas",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-w6cywjjtvczv.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_19",
+                  "title": "Tachado en rojo",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-gd9awpsfloe8.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_20",
+                  "title": "Sangre bastarda",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-hiwcg4u4d7jw.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_21",
+                  "title": "Rapsodia en rojo",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-icmu1b5o5xmu.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_22",
+                  "title": "Fresas con nata (Parte 1)",
+                  "epLabel": "CAP. 23",
+                  "embedUrl": "https://vimeos.net/embed-j8cc4aow6lwi.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                },
+                {
+                  "id": "txt_1798046742249_2_23",
+                  "title": "Fresas con nata (Parte 2)",
+                  "epLabel": "CAP. 24",
+                  "embedUrl": "https://vimeos.net/embed-1ctuxoa53lb1.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/AprjB0BcIpIC2la4eRMGDWIrfMU.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 3"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 4",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_3_0",
+                  "title": "Cintas rojas",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-2yvn4h1pq80i.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_1",
+                  "title": "El pequeño libro rojo",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-dukjlotaecgh.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_2",
+                  "title": "Bonito globo rojo",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-125n8gdv3cvo.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_3",
+                  "title": "Rojo de Texas",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-d2jta2vmjeut.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_4",
+                  "title": "Sangre y arena",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-ohns3nmvtklj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_5",
+                  "title": "¿Dónde está Carmine O'Brien?",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-fsewvsouhvdt.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_6",
+                  "title": "Luz roja intermitente",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-wzclp94pottj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_7",
+                  "title": "Mechas rosas",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-0kdca2no9agq.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_8",
+                  "title": "La camisa roja",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-e8zhs2r5yemm.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_9",
+                  "title": "Fuga en rojo",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-zzfvg5ftxbsg.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_10",
+                  "title": "Apuesta siempre al rojo",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-iht6h74d84qe.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_11",
+                  "title": "Mi San Valentín sangriento",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-332lgw601776.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_12",
+                  "title": "El rojo es el nuevo negro",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-o2tl1ycbapao.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_13",
+                  "title": "Al primer rubor",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-kpulmu659zw6.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_14",
+                  "title": "La guerra de las rosas",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-iibq7ak6j0n5.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_15",
+                  "title": "Una nube roja",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-jkk20zwbb98t.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_16",
+                  "title": "Burdeos barato",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-0w635jjlegf7.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_17",
+                  "title": "Mejillas sonrojadas",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-somagiwflgnc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_18",
+                  "title": "Champán rosado con hielo",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-s4icxgra3j7v.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_19",
+                  "title": "Algo huele a podrido en Redmund",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-eibevcrx1208.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_20",
+                  "title": "Zapatitos de rubí",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-sjztaxy03o5o.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_21",
+                  "title": "Adiós y gracias por todos los salmonetes",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-70dfzl14dy7k.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_22",
+                  "title": "1, 2, 3, al escondite rojo inglés",
+                  "epLabel": "CAP. 23",
+                  "embedUrl": "https://vimeos.net/embed-ehgwafoyowcq.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                },
+                {
+                  "id": "txt_1798046742249_3_23",
+                  "title": "El sombrero carmesí",
+                  "epLabel": "CAP. 24",
+                  "embedUrl": "https://vimeos.net/embed-2dl51arx74y3.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/w5AZMD6f6zQ9JVOBEUWWcdhfFML.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 4"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 5",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_4_0",
+                  "title": "El ticket carmesí",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-mzmfml66su58.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_1",
+                  "title": "La cereza del diablo",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-6smkq34zzaxb.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_2",
+                  "title": "Ni un centavo rojo",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-u58rwisag33n.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_3",
+                  "title": "Contienda de sangre",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-iz88xw1iezca.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_4",
+                  "title": "Amanecer rojo",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-kpggtimfm4hc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_5",
+                  "title": "Criba de cerezas",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-hin3y3vsv3d6.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_6",
+                  "title": "Sangre en exclusiva",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-1335d4fv6qo4.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_7",
+                  "title": "Velas rojas al atardecer",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-e7kxq2zzxybj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_8",
+                  "title": "Rojo cereza",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-moxipeui28ev.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_9",
+                  "title": "Marihuana roja",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-x5r22lj8uygc.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_10",
+                  "title": "Días de vino y rosas",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-dbhmwczjuoam.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_11",
+                  "title": "El cochecito rojo",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-5l990geuy4ut.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_12",
+                  "title": "La caseta roja",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-ypgeqtkiepsj.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_13",
+                  "title": "Con uñas rojas y dientes",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-40zz5q47unzx.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_14",
+                  "title": "Esmalte de uñas rojo charol",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-3e6todxpw7fp.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_15",
+                  "title": "Correrá la sangre",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-1c0h8qsrz0hm.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_16",
+                  "title": "Rojo, blanco y azul",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-7d0lbnozrlez.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_17",
+                  "title": "Detrás del telón rojo",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-afc9jbzh7vzg.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_18",
+                  "title": "Un día marcado en escarlata",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-5c75nwwcbrly.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_19",
+                  "title": "Pastelitos de terciopelo rojo",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-r5hznz3iuisg.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_20",
+                  "title": "Desazón roja",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-g49s6amg4gmu.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                },
+                {
+                  "id": "txt_1798046742249_4_21",
+                  "title": "Las reglas de Red John",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-x5g84dz4jieh.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3LsyuIXcNDV1mnyZIiBN64GbNzr.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 5"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 6",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_5_0",
+                  "title": "La rosa del desierto",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-49afi2lq89un.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_1",
+                  "title": "Cardenal de alas negras",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-lt794xwwwajz.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_2",
+                  "title": "Boda en rojo",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-i9sn3inr9vt4.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_3",
+                  "title": "En la lista roja",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-nn3ucamow2cw.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_4",
+                  "title": "Tatuaje rojo",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-dxvq2uppaih9.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_5",
+                  "title": "Fuego y azufre",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-6jflzr4ujcoe.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_6",
+                  "title": "El gran dragón rojo",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-0bi8t2gi5ci7.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_7",
+                  "title": "Red John",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-xmtjnozbzj62.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_8",
+                  "title": "Mi paraíso azul",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-6vwiverw8jvn.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_9",
+                  "title": "Brotes verdes",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-z06sfxnr2t37.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_10",
+                  "title": "Rayas blancas",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-9h1vh6v13d1g.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_11",
+                  "title": "Martillo dorado",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-u7s40zefy5o9.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_12",
+                  "title": "Helicópteros negros",
+                  "epLabel": "CAP. 13",
+                  "embedUrl": "https://vimeos.net/embed-dwkp3md84y0v.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_13",
+                  "title": "Agua gris",
+                  "epLabel": "CAP. 14",
+                  "embedUrl": "https://vimeos.net/embed-zhzr6vheigxa.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_14",
+                  "title": "Blanco como la nieve",
+                  "epLabel": "CAP. 15",
+                  "embedUrl": "https://vimeos.net/embed-2rlrbkpoeek1.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_15",
+                  "title": "Violetas",
+                  "epLabel": "CAP. 16",
+                  "embedUrl": "https://vimeos.net/embed-94xxae7db8o5.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_16",
+                  "title": "Las alas plateadas del viento",
+                  "epLabel": "CAP. 17",
+                  "embedUrl": "https://vimeos.net/embed-g3pk4a2xdw4n.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_17",
+                  "title": "Verde bosque",
+                  "epLabel": "CAP. 18",
+                  "embedUrl": "https://vimeos.net/embed-8hpnh1gw1l9r.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_18",
+                  "title": "Chicas de ojos castaños",
+                  "epLabel": "CAP. 19",
+                  "embedUrl": "https://vimeos.net/embed-xxzgetmqiq5f.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_19",
+                  "title": "La mesa blanca",
+                  "epLabel": "CAP. 20",
+                  "embedUrl": "https://vimeos.net/embed-op3y9ops74m7.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_20",
+                  "title": "Corazones negros",
+                  "epLabel": "CAP. 21",
+                  "embedUrl": "https://vimeos.net/embed-a3za8808kkve.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                },
+                {
+                  "id": "txt_1798046742249_5_21",
+                  "title": "El pájaro azul",
+                  "epLabel": "CAP. 22",
+                  "embedUrl": "https://vimeos.net/embed-mqz9wq5d9y6t.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/3wbMbYqry3ZLSuvFFy4lhbBQq34.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 6"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 7",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798046742249_6_0",
+                  "title": "Tan sólo el cielo azul",
+                  "epLabel": "CAP. 1",
+                  "embedUrl": "https://vimeos.net/embed-djqs2bvg3ids.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_1",
+                  "title": "El hotel de las barras grises",
+                  "epLabel": "CAP. 2",
+                  "embedUrl": "https://vimeos.net/embed-70f0o1eg4z71.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_2",
+                  "title": "Helado de flor de naranjo",
+                  "epLabel": "CAP. 3",
+                  "embedUrl": "https://vimeos.net/embed-4h03f72kd5vl.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_3",
+                  "title": "Mercado negro",
+                  "epLabel": "CAP. 4",
+                  "embedUrl": "https://vimeos.net/embed-6dwxkqlzzkwb.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_4",
+                  "title": "El maletín plateado",
+                  "epLabel": "CAP. 5",
+                  "embedUrl": "https://vimeos.net/embed-53vklw0pobpm.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_5",
+                  "title": "Luz verde",
+                  "epLabel": "CAP. 6",
+                  "embedUrl": "https://vimeos.net/embed-n02ithv6h0hw.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_6",
+                  "title": "Una casita amarilla",
+                  "epLabel": "CAP. 7",
+                  "embedUrl": "https://vimeos.net/embed-syqbfpio2yal.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_7",
+                  "title": "El blanco de sus ojos",
+                  "epLabel": "CAP. 8",
+                  "embedUrl": "https://vimeos.net/embed-ghqqqixhsa7t.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_8",
+                  "title": "La bala de cobre",
+                  "epLabel": "CAP. 9",
+                  "embedUrl": "https://vimeos.net/embed-fatuukj24a4p.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_9",
+                  "title": "Nada dorado puede permanecer",
+                  "epLabel": "CAP. 10",
+                  "embedUrl": "https://vimeos.net/embed-y7fx5vt4jb6v.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_10",
+                  "title": "Bizancio",
+                  "epLabel": "CAP. 11",
+                  "embedUrl": "https://vimeos.net/embed-seemwe657rtu.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
+                },
+                {
+                  "id": "txt_1798046742249_6_11",
+                  "title": "Alfombra de pelo marrón",
+                  "epLabel": "CAP. 12",
+                  "embedUrl": "https://vimeos.net/embed-yp4mqhfaxkr1.html",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
+                  "group": "SERIES · El Mentalista · Temporada 7"
                 }
               ]
             }
