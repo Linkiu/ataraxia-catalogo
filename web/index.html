@@ -128,6 +128,15 @@
   .fs-hud{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:10px;align-items:center;transition:opacity .25s ease}
   .fs-hud.hide{opacity:0}
   .fs-hud.hide:hover,.fs-hud.hide:focus-within{opacity:1}
+  .tv-ctrl{position:absolute;left:24px;right:24px;bottom:22px;z-index:5;display:none;flex-direction:column;gap:10px;padding:14px 18px;border-radius:16px;background:rgba(12,11,18,.88);border:1px solid rgba(255,255,255,.14)}
+  body.tv .tv-ctrl{display:flex}
+  .tv-ctrl.hide{opacity:0;pointer-events:none}
+  .tv-ctrl.hide:focus-within{opacity:1;pointer-events:auto}
+  .tv-ctrl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tv-ctrl-row button{padding:10px 18px;border-radius:12px;background:#201d2c;color:#fff;border:1px solid rgba(255,255,255,.16);font-size:1rem;font-weight:700;cursor:pointer}
+  .tv-ctrl-time{margin-left:auto;font-size:.95rem;color:#d4d0e2;font-variant-numeric:tabular-nums}
+  .tv-prog{width:100%;height:6px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+  .tv-prog>div{width:0%;height:100%;background:#ffd500}
   #hls-btn,#fs-toggle{width:42px;height:42px;padding:0;border-radius:50%;background:rgba(15,13,24,.75);color:#fff;border:1px solid var(--line);font-size:1.15rem;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
   #hls-menu{position:absolute;top:64px;right:14px;z-index:6;width:240px;padding:14px;border-radius:16px;background:rgba(17,15,28,.95);border:1px solid var(--line);display:none;flex-direction:column;gap:10px;backdrop-filter:blur(12px)}
   #hls-menu label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mut)}
@@ -152,7 +161,9 @@
   body.tv::before,body.tv::after{display:none!important}
   body.tv *,body.tv .tile,body.tv .card,body.tv #box{animation:none!important;transition:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   body.tv .thumb.blur img{filter:brightness(.45)!important;transform:none!important}
-  body.tv .bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:18px}
+  body.tv .wrap{max-width:none!important;width:100%;padding:0 44px}
+  body.tv .destacado{height:clamp(380px,56vh,620px)}
+  body.tv .bento{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:230px;gap:20px}
   body.tv .tile.big,body.tv .tile.wide{grid-column:span 1!important;grid-row:span 1!important;height:auto!important}
   body.tv .tile,body.tv .card{contain:layout style paint}
   body.tv .tile .label b{font-size:1.45rem!important}
@@ -2211,17 +2222,21 @@ function attachPlayerControls(v) {
 
   let hideTimer = null;
   let menu = null;
+  let tvCtrl = null;
   const hideHud = () => {
     if (menu && menu.style.display === 'flex') return;
     hud.classList.add('hide');
+    if (tvCtrl) tvCtrl.classList.add('hide');
     if (fs) fs.style.cursor = 'none';
   };
   const resetHudTimer = () => {
     hud.classList.remove('hide');
+    if (tvCtrl) tvCtrl.classList.remove('hide');
     if (fs) fs.style.cursor = '';
     clearTimeout(hideTimer);
     hideTimer = setTimeout(hideHud, 4500);
   };
+  window._showPlayerHud = resetHudTimer;
 
   if (v) {
     const btn = el('button', '', '⚙');
@@ -2310,10 +2325,42 @@ function attachPlayerControls(v) {
       window._hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, renderMenu);
     }
     hud.append(btn, fsBtn);
-    fs.append(hud, menu);
+    tvCtrl = el('div', 'tv-ctrl');
+    const progWrap = el('div', 'tv-prog');
+    const progFill = el('div');
+    progWrap.appendChild(progFill);
+    const row = el('div', 'tv-ctrl-row');
+    const rwBtn = el('button', '', '⏪ -10s');
+    const ppBtn = el('button', '', v.paused ? '▶ Reproducir' : '⏸ Pausar');
+    const ffBtn = el('button', '', '⏩ +10s');
+    const clBtn = el('button', '', '✕ Cerrar');
+    const tmEl = el('span', 'tv-ctrl-time', '0:00 / 0:00');
+    const fmtT = s => {
+      if (!isFinite(s) || s < 0) return '0:00';
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+      return (h ? `${h}:${String(m).padStart(2, '0')}` : m) + ':' + String(sec).padStart(2, '0');
+    };
+    const syncTvCtrl = () => {
+      ppBtn.textContent = v.paused ? '▶ Reproducir' : '⏸ Pausar';
+      tmEl.textContent = `${fmtT(v.currentTime)} / ${fmtT(v.duration)}`;
+      progFill.style.width = (v.duration > 0 ? Math.min(100, (v.currentTime / v.duration) * 100) : 0) + '%';
+    };
+    rwBtn.onclick = e => { e.stopPropagation(); v.currentTime = Math.max(0, v.currentTime - 10); syncTvCtrl(); resetHudTimer(); };
+    ppBtn.onclick = e => { e.stopPropagation(); if (v.paused) v.play(); else v.pause(); syncTvCtrl(); resetHudTimer(); };
+    ffBtn.onclick = e => { e.stopPropagation(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); syncTvCtrl(); resetHudTimer(); };
+    clBtn.onclick = e => { e.stopPropagation(); closePlayer(); };
+    v.addEventListener('timeupdate', syncTvCtrl);
+    v.addEventListener('loadedmetadata', syncTvCtrl);
+    v.addEventListener('play', syncTvCtrl);
+    v.addEventListener('pause', syncTvCtrl);
+    row.append(rwBtn, ppBtn, ffBtn, clBtn, tmEl);
+    tvCtrl.append(progWrap, row);
+    fs.append(hud, menu, tvCtrl);
+    if (isTV) setTimeout(() => ppBtn.focus(), 60);
   } else {
     hud.append(fsBtn);
     fs.append(hud);
+    if (isTV) setTimeout(() => fsBtn.focus(), 60);
   }
 
   const onAct = () => resetHudTimer();
@@ -2321,6 +2368,7 @@ function attachPlayerControls(v) {
   evs.forEach(ev => document.addEventListener(ev, onAct, { passive: true }));
   window._hudCleanup = () => {
     clearTimeout(hideTimer);
+    window._showPlayerHud = null;
     evs.forEach(ev => document.removeEventListener(ev, onAct));
   };
   resetHudTimer();
@@ -2720,6 +2768,25 @@ document.addEventListener('keydown', e => {
     if (curCol >= 0) { e.preventDefault(); history.back(); return; }
     if (tab !== 'inicio') { e.preventDefault(); tab = 'inicio'; recordado = -1; home(); return; }
     return;
+  }
+
+  if (fs && fs.style.display === 'flex') {
+    if (window._showPlayerHud) window._showPlayerHud();
+    const v = fs.querySelector('video');
+    if (v) {
+      if (e.keyCode === 415) { e.preventDefault(); v.play(); return; }
+      if (e.keyCode === 19) { e.preventDefault(); v.pause(); return; }
+      if (e.keyCode === 412) { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 15); return; }
+      if (e.keyCode === 417) { e.preventDefault(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 15); return; }
+      if (e.keyCode === 413) { e.preventDefault(); closePlayer(); return; }
+      if ((e.key === ' ' || e.key === 'Enter') && !fs.contains(document.activeElement)) {
+        e.preventDefault();
+        if (v.paused) v.play(); else v.pause();
+        const b = fs.querySelector('.tv-ctrl button');
+        if (b) b.focus();
+        return;
+      }
+    }
   }
 
   if (inInput && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
