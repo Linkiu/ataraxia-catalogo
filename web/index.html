@@ -2293,70 +2293,48 @@ async function play(m, restart) {
   let playVideoUrl = m.videoUrl;
   const mfSrc = m.mediafireUrl || (playVideoUrl && /mediafire\.com/i.test(playVideoUrl) ? playVideoUrl : '');
   if (mfSrc) {
-    let directUrl = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc) ? mfSrc : '';
-    fs.innerHTML = `<div style="margin:auto;padding:26px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center"><h2 style="margin:0;color:#fff">${m.title || 'Reproducir en VLC'}</h2><p id="vlc-st" style="margin:0;color:#aaa6bd">Obteniendo enlace directo de MediaFire...</p><div style="display:flex;flex-direction:column;gap:10px;width:100%"><button id="vlc-go" class="amarillo" style="display:none;width:100%">▶ Reproducir en VLC</button><a id="vlc-dl" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.15)">⬇ Descargar VLC</a><button id="vlc-close" class="sec" style="width:100%">✕ Cerrar</button></div></div>`;
-    $('vlc-close').onclick = closePlayer;
+    const directUrl = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc) ? mfSrc : '';
     const isAndroid = /Android/i.test(navigator.userAgent);
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    $('vlc-dl').href = isAndroid
+    const isMobile = isAndroid || isIOS;
+    const dlUrl = isAndroid
       ? 'https://play.google.com/store/apps/details?id=org.videolan.vlc'
       : isIOS
       ? 'https://apps.apple.com/app/vlc-media-player/id650377962'
       : 'https://www.videolan.org/vlc/';
 
     if (!directUrl) {
-      for (const px of [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(mfSrc)}`,
-        `https://corsproxy.io/?${encodeURIComponent(mfSrc)}`
-      ]) {
-        try {
-          const pr = await fetch(px);
-          if (pr.ok) {
-            const h = await pr.text();
-            const dm = h.match(/href=["'](https?:\/\/download\d*\.mediafire\.com\/[^"']+)["']/i);
-            if (dm) { directUrl = dm[1]; break; }
-          }
-        } catch (e) {}
-      }
-    }
-    if (!fs || fs.style.display !== 'flex') return;
-    if (!directUrl) {
-      $('vlc-st').textContent = 'No se pudo obtener el enlace directo automáticamente. Ábrelo en MediaFire para copiar el enlace o usa la app Ataraxia:';
-      const mfBtn = el('a', '', 'Abrir en MediaFire');
-      mfBtn.href = mfSrc; mfBtn.target = '_blank'; mfBtn.rel = 'noopener';
-      mfBtn.style.cssText = 'display:inline-block;padding:12px 18px;border-radius:12px;background:#ffd500;color:#111;text-decoration:none;font-weight:700';
-      $('vlc-go').replaceWith(mfBtn);
+      fs.innerHTML = `<div style="margin:auto;padding:26px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center"><h2 style="margin:0;color:#fff">${m.title || 'MediaFire'}</h2><p style="margin:0;color:#aaa6bd;line-height:1.5">Este enlace es una página de MediaFire (no el enlace directo de descarga), por lo que desde Netlify sin servidor no se puede enviar directo a VLC. Usa la app de Ataraxia o el servidor local para reproducirlo.</p><button id="vlc-close" class="sec" style="width:100%">✕ Cerrar</button></div>`;
+      $('vlc-close').onclick = closePlayer;
       return;
     }
 
-    const buildVlcUrl = u => isAndroid
-      ? `intent://${u.replace(/^https?:\/\//i, '')}#Intent;scheme=${u.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
+    const vlcUrl = isAndroid
+      ? `intent://${directUrl.replace(/^https?:\/\//i, '')}#Intent;scheme=${directUrl.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
       : isIOS
-      ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(u)}`
-      : `vlc://${u}`;
-    const vlcUrl = buildVlcUrl(directUrl);
-    const goBtn = $('vlc-go');
-    const stEl = $('vlc-st');
-    goBtn.style.display = 'block';
-    const launchVlc = () => {
-      stEl.textContent = 'Abriendo en VLC... (si no tienes VLC, descárgalo abajo)';
-      const a = document.createElement('a');
-      a.href = vlcUrl;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(directUrl)}`
+      : `vlc://${directUrl}`;
+
+    fs.innerHTML = `<div style="margin:auto;padding:26px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center"><h2 style="margin:0;color:#fff">${m.title || 'Reproducir en VLC'}</h2><p id="vlc-st" style="margin:0;color:#aaa6bd;font-size:.92rem">${isMobile ? 'Toca «Reproducir en VLC» para abrir el video en tu app de VLC.' : 'En PC puedes abrir el archivo .m3u con VLC o copiar el enlace directo (Medio → Abrir ubicación de red).'}</p><div style="display:flex;flex-direction:column;gap:10px;width:100%"><a id="vlc-go" href="${vlcUrl}" class="amarillo" style="display:block;padding:13px 18px;border-radius:12px;background:#ffd500;color:#111;text-decoration:none;font-weight:700">▶ Reproducir en VLC</a>${!isMobile ? '<button id="vlc-m3u" class="sec" style="width:100%">📄 Abrir con archivo .m3u (VLC)</button>' : ''}<button id="vlc-copy" class="sec" style="width:100%">📋 Copiar enlace para VLC</button><a id="vlc-dl" href="${dlUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 14px;color:#aaa6bd;text-decoration:underline;font-size:.86rem">¿No tienes VLC? Descargar aquí</a><button id="vlc-close" class="sec" style="width:100%">✕ Cerrar</button></div></div>`;
+
+    $('vlc-close').onclick = closePlayer;
+    $('vlc-copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(directUrl); $('vlc-copy').textContent = '✓ Enlace copiado'; } catch (e) {}
     };
-    goBtn.onclick = launchVlc;
-    const onVis = () => {
-      if (document.hidden) stEl.textContent = '✓ Reproduciendo en VLC. Si regresas, puedes pulsar «Reproducir en VLC» de nuevo.';
-    };
-    document.addEventListener('visibilitychange', onVis);
-    setTimeout(() => {
-      if (stEl.isConnected && !document.hidden) {
-        stEl.textContent = '¿No se abrió VLC? Asegúrate de tenerlo instalado (botón «Descargar VLC») o pulsa «Reproducir en VLC».';
-      }
-    }, 2600);
-    launchVlc();
+    if ($('vlc-m3u')) {
+      $('vlc-m3u').onclick = () => {
+        const blob = new Blob([`#EXTM3U\n#EXTINF:-1,${m.title || 'Video'}\n${directUrl}\n`], { type: 'audio/x-mpegurl' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${(m.title || 'video').replace(/[^a-zA-Z0-9_-]+/g, '_')}.m3u`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+    }
+    if (isMobile) {
+      $('vlc-go').click();
+    }
     return;
   }
   openDrive(m.id, m.okru, m.embedUrl, playVideoUrl, restart);
