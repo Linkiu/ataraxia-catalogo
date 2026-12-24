@@ -1,5 +1,5 @@
 {
-  "version": 1798063544,
+  "version": 1798088119,
   "carpetas": [
     {
       "id": 0,
@@ -13359,9 +13359,59 @@
               "poster": "",
               "info": "",
               "blurEp": false,
-              "embedUrl": "https://vimeos.net/embed-yznh91jiuyhd.html"
+              "embedUrl": "https://vimeos.net/embed-yznh91jiuyhd.html",
+              "group": "Acción · Clint Eastwood"
             }
           ]
+        },
+        {
+          "name": "Blade",
+          "color": "linear-gradient(135deg,#c8102e,#1b0b28)",
+          "cover": "https://i.pinimg.com/736x/a5/ac/d9/a5acd93486a4cdbad57ebd0b10056547.jpg",
+          "film": true,
+          "movies": [
+            {
+              "id": "txt_1798087683456_0",
+              "title": "Blade: Cazador de Vampiros",
+              "embedUrl": "https://vimeos.net/embed-181t97lt2rrg.html",
+              "poster": "",
+              "group": "Acción · Blade"
+            },
+            {
+              "id": "txt_1798087683456_1",
+              "title": "Blade II",
+              "embedUrl": "https://vimeos.net/embed-u8l6prjham5v.html",
+              "poster": "",
+              "group": "Acción · Blade"
+            },
+            {
+              "id": "txt_1798087683456_2",
+              "title": "Blade: Trinity",
+              "embedUrl": "https://vimeos.net/embed-ck4n6tvgorxb.html",
+              "poster": "",
+              "group": "Acción · Blade"
+            }
+          ],
+          "blurEpisodes": false
+        }
+      ]
+    },
+    {
+      "name": "COMEDIA",
+      "color": "linear-gradient(135deg,#5b21b6,#110d1b)",
+      "folders": [],
+      "movies": [
+        {
+          "id": "custom_1798087487227",
+          "title": "Las aventuras de Cliff Booth",
+          "imdb": "",
+          "year": "",
+          "duration": "",
+          "poster": "",
+          "info": "",
+          "blurEp": false,
+          "embedUrl": "https://bysezejataos.com/e/d0z3mbhigwlr?autoplay=0&amp;next=0",
+          "group": "COMEDIA"
         }
       ]
     }
