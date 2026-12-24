@@ -1701,6 +1701,25 @@ function openCollection(c, push = true, f = null) {
 
 $('back').onclick = () => history.back();
 
+const MEDIAFIRE_WORKER = "https://ataraxia-mf.lusuls525.workers.dev/?url=";
+const mfCache = {};
+async function resolveMediaFireDirect(mfUrl) {
+  if (!mfUrl) return "";
+  if (/^https?:\/\/download\d*\.mediafire\.com\//i.test(mfUrl)) return mfUrl;
+  if (mfCache[mfUrl] && Date.now() - mfCache[mfUrl].ts < 3600000) return mfCache[mfUrl].url;
+  try {
+    const r = await fetch(MEDIAFIRE_WORKER + encodeURIComponent(mfUrl));
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.ok && d.url) {
+        mfCache[mfUrl] = { url: d.url, ts: Date.now() };
+        return d.url;
+      }
+    }
+  } catch (e) {}
+  return "";
+}
+
 function openSheet(m, push = true) {
   if (push) {
     sheetScrollY = window.scrollY;
@@ -1714,6 +1733,9 @@ function openSheet(m, push = true) {
   const mfSrc = m.mediafireUrl || (m.videoUrl && /mediafire\.com/i.test(m.videoUrl) ? m.videoUrl : '');
   const isVlcItem = Boolean(mfSrc || esMkv(m));
   const resumed = !isVlcItem && savedPos(m.id) > 10;
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isMobile = isAndroid || isIOS;
   box.innerHTML = `
     <button id="close" aria-label="Cerrar">✕</button>
     <div class="top">
@@ -1721,7 +1743,10 @@ function openSheet(m, push = true) {
       <div><h2></h2><div class="meta" id="meta">${[m.year, m.duration].filter(Boolean).join(' · ')}</div><div id="rates"></div></div>
     </div>
     <div class="btns">
-      <button id="play">${isVlcItem ? "▶ Abrir en VLC" : (resumed ? "▶ Reanudar" : "▶ Reproducir")}</button>
+      ${isVlcItem
+        ? `<a id="play" href="#" style="display:block;text-align:center;padding:13px 18px;border-radius:12px;background:#ffd500;color:#111;text-decoration:none;font-weight:700">${mfSrc ? '⏳ Preparando VLC...' : '▶ Abrir en VLC'}</a>`
+        : `<button id="play">${resumed ? "▶ Reanudar" : "▶ Reproducir"}</button>`}
+      ${isVlcItem && !isMobile ? '<button id="vlc-m3u" class="sec" style="display:none">📄 Abrir con archivo .m3u (VLC)</button><button id="vlc-copy" class="sec" style="display:none">📋 Copiar enlace para VLC</button>' : ''}
       ${resumed ? '<button id="restart" class="sec">↺ Empezar desde el inicio</button>' : ''}
       ${nextOf(m) ? `<button id="nextBtn" class="sec">⏭ Siguiente: ${nextOf(m).title}</button>` : ''}
       <button id="seen" class="sec">${(isSeen(itemKey(m)) || isSeen(m.id)) ? '✕ Quitar marca de visto' : '✓ Marcar como visto'}</button>
@@ -1732,30 +1757,70 @@ function openSheet(m, push = true) {
   box.querySelector('h2').textContent = m.title;
   $('plot-p').textContent = m.info;
   $('close').onclick = closeSheet;
-  $('play').onclick = () => {
-    if (!isVlcItem) return play(m, false);
-    const directUrl = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc || m.videoUrl || '')
+  if (!isVlcItem) {
+    $('play').onclick = () => play(m, false);
+  } else {
+    const playLink = $('play');
+    const err = $('vlc-err');
+    let readyDirect = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc || m.videoUrl || '')
       ? (mfSrc || m.videoUrl) : '';
-    if (!directUrl) {
-      const err = $('vlc-err');
-      err.textContent = 'Error: este enlace requiere la app Ataraxia o el servidor local.';
-      err.style.display = 'block';
-      return;
+    const applyVlcLink = directUrl => {
+      readyDirect = directUrl;
+      const vlcUrl = isAndroid
+        ? `intent://${directUrl.replace(/^https?:\/\//i, '')}#Intent;scheme=${directUrl.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
+        : isIOS
+        ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(directUrl)}`
+        : `vlc://${directUrl}`;
+      playLink.href = vlcUrl;
+      playLink.textContent = '▶ Abrir en VLC';
+      if ($('vlc-m3u')) {
+        $('vlc-m3u').style.display = 'block';
+        $('vlc-m3u').onclick = () => {
+          setContinueItem(m);
+          const blob = new Blob([`#EXTM3U\n#EXTINF:-1,${m.title || 'Video'}\n${directUrl}\n`], { type: 'audio/x-mpegurl' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${(m.title || 'video').replace(/[^a-zA-Z0-9_-]+/g, '_')}.m3u`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        };
+      }
+      if ($('vlc-copy')) {
+        $('vlc-copy').style.display = 'block';
+        $('vlc-copy').onclick = async () => {
+          try { await navigator.clipboard.writeText(directUrl); $('vlc-copy').textContent = '✓ Enlace copiado'; } catch (e) {}
+        };
+      }
+    };
+    playLink.onclick = e => {
+      if (!readyDirect) {
+        e.preventDefault();
+        err.textContent = 'Error: esperando enlace o no disponible.';
+        err.style.display = 'block';
+        return;
+      }
+      setContinueItem(m);
+      if (!isMobile && $('vlc-m3u')) {
+        // En PC también descarga el .m3u por si vlc:// no está registrado en Windows
+        e.preventDefault();
+        $('vlc-m3u').click();
+      }
+    };
+    if (readyDirect) {
+      applyVlcLink(readyDirect);
+    } else if (mfSrc) {
+      resolveMediaFireDirect(mfSrc).then(u => {
+        if (box.dataset.id !== m.id && sheet.style.display !== 'block') return;
+        if (u) applyVlcLink(u);
+        else {
+          playLink.textContent = '▶ Abrir en VLC';
+          err.textContent = 'Error: no se pudo obtener el enlace.';
+          err.style.display = 'block';
+        }
+      });
     }
-    setContinueItem(m);
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const vlcUrl = isAndroid
-      ? `intent://${directUrl.replace(/^https?:\/\//i, '')}#Intent;scheme=${directUrl.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
-      : isIOS
-      ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(directUrl)}`
-      : `vlc://${directUrl}`;
-    const a = document.createElement('a');
-    a.href = vlcUrl;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
+  }
   if (resumed) $('restart').onclick = () => play(m, true);
   if (nextOf(m) && $('nextBtn')) $('nextBtn').onclick = () => { setSeen(m, true); play(nextOf(m), false); };
   $('seen').onclick = () => { const cur = isSeen(itemKey(m)) || isSeen(m.id); setSeen(m, !cur); openSheet(m, false); };
