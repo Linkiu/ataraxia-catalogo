@@ -1,5 +1,5 @@
 {
-  "version": 1798142967,
+  "version": 1798146815,
   "carpetas": [
     {
       "id": 0,
@@ -13057,6 +13057,645 @@
                   "blurEp": true,
                   "poster": "https://image.tmdb.org/t/p/w500/xroML8XHuaB6MP9VKmHg3429037.jpg",
                   "group": "SERIES · El Mentalista · Temporada 7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La Familia Peluche",
+          "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+          "cover": "https://image.tmdb.org/t/p/w500/fATxlzvUmut1WbewwUh6DKw65yq.jpg",
+          "film": false,
+          "blurEpisodes": true,
+          "folders": [
+            {
+              "name": "Temporada 1",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798146789136_0_0",
+                  "title": "La Familia P Luche Ahorros de Navidad",
+                  "epLabel": "CAP. 1",
+                  "mediafireUrl": "https://www.mediafire.com/file/z3nyyd1u3l3ph6q/La_Familia_P_Luche_-_Ahorros_de_Navidad.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_1",
+                  "title": "La Familia P Luche Bibi es normal",
+                  "epLabel": "CAP. 2",
+                  "mediafireUrl": "https://www.mediafire.com/file/yollaijxpszovqw/La_Familia_P_Luche_-_Bibi_es_normal.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_2",
+                  "title": "La Familia P Luche Big PLuche",
+                  "epLabel": "CAP. 3",
+                  "mediafireUrl": "https://www.mediafire.com/file/itzzsxjoehq05ci/La_Familia_P_Luche_-_Big_PLuche.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_3",
+                  "title": "La Familia P Luche Brad Pittin",
+                  "epLabel": "CAP. 4",
+                  "mediafireUrl": "https://www.mediafire.com/file/ut56rzyn7w77ea0/La_Familia_P_Luche_-_Brad_Pittin.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_4",
+                  "title": "La Familia P Luche Celosa patetica y desconfiada",
+                  "epLabel": "CAP. 5",
+                  "mediafireUrl": "https://www.mediafire.com/file/4w60orfosc8wh1w/La_Familia_P_Luche_-_Celosa_patetica_y_desconfiada.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_5",
+                  "title": "La Familia P Luche Dejenme dormir",
+                  "epLabel": "CAP. 6",
+                  "mediafireUrl": "https://www.mediafire.com/file/04wddkk80p910aw/La_Familia_P_Luche_-_Dejenme_dormir.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_6",
+                  "title": "La Familia P Luche Dulces recuerdos",
+                  "epLabel": "CAP. 7",
+                  "mediafireUrl": "https://www.mediafire.com/file/grimkduujcdgb0r/La_Familia_P_Luche_-_Dulces_recuerdos.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_7",
+                  "title": "La Familia P Luche El concurso de reclamos",
+                  "epLabel": "CAP. 8",
+                  "mediafireUrl": "https://www.mediafire.com/file/jgxeh3i4vhxbow0/La_Familia_P_Luche_-_El_concurso_de_reclamos.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_8",
+                  "title": "La Familia P Luche El cumpleanos de Ludoviquito",
+                  "epLabel": "CAP. 9",
+                  "mediafireUrl": "https://www.mediafire.com/file/mxvnygub0bvny8q/La_Familia_P_Luche_-_El_cumpleanos_de_Ludoviquito.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_9",
+                  "title": "La Familia P Luche El embarazo de Federica",
+                  "epLabel": "CAP. 10",
+                  "mediafireUrl": "https://www.mediafire.com/file/rrdcmhqmcyanju9/La_Familia_P_Luche_-_El_embarazo_de_Federica.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_10",
+                  "title": "La Familia P Luche El primo de oro",
+                  "epLabel": "CAP. 11",
+                  "mediafireUrl": "https://www.mediafire.com/file/h792jjhojtcxt6s/La_Familia_P_Luche_-_El_primo_de_oro.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_11",
+                  "title": "La Familia P Luche El regreso del comandante Alighieri",
+                  "epLabel": "CAP. 12",
+                  "mediafireUrl": "https://www.mediafire.com/file/cbfv2d3wfq1o9kp/La_Familia_P_Luche_-_El_regreso_del_comandante_Alighieri.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_12",
+                  "title": "La Familia P Luche El reto",
+                  "epLabel": "CAP. 13",
+                  "mediafireUrl": "https://www.mediafire.com/file/mfsiqilx5g1lmx4/La_Familia_P_Luche_-_El_reto.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_13",
+                  "title": "La Familia P Luche El verdadero padre de Jr",
+                  "epLabel": "CAP. 14",
+                  "mediafireUrl": "https://www.mediafire.com/file/84lq29swdqpvts4/La_Familia_P_Luche_-_El_verdadero_padre_de_Jr.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_14",
+                  "title": "La Familia P Luche Exsimio exnovio de Excelsa",
+                  "epLabel": "CAP. 15",
+                  "mediafireUrl": "https://www.mediafire.com/file/n0kj5riiybib45q/La_Familia_P_Luche_-_Exsimio_exnovio_de_Excelsa.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_15",
+                  "title": "La Familia P Luche Federica desaparece",
+                  "epLabel": "CAP. 16",
+                  "mediafireUrl": "https://www.mediafire.com/file/kl6g4czofz1wz4p/La_Familia_P_Luche_-_Federica_desaparece.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_16",
+                  "title": "La Familia P Luche Flavio es infiel",
+                  "epLabel": "CAP. 17",
+                  "mediafireUrl": "https://www.mediafire.com/file/w4jgp2uxzvsonnw/La_Familia_P_Luche_-_Flavio_es_infiel.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_17",
+                  "title": "La Familia P Luche La novia de Ludoviquito",
+                  "epLabel": "CAP. 18",
+                  "mediafireUrl": "https://www.mediafire.com/file/qo5kn3jyt91ofl7/La_Familia_P_Luche_-_La_novia_de_Ludoviquito.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_18",
+                  "title": "La Familia P Luche La sirvienta",
+                  "epLabel": "CAP. 19",
+                  "mediafireUrl": "https://www.mediafire.com/file/oy4t3vj9sk5p6xh/La_Familia_P_Luche_-_La_sirvienta.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_19",
+                  "title": "La Familia P Luche La tele",
+                  "epLabel": "CAP. 20",
+                  "mediafireUrl": "https://www.mediafire.com/file/fputdi2tln9ri6b/La_Familia_P_Luche_-_La_tele.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_20",
+                  "title": "La Familia P Luche Las cenizas",
+                  "epLabel": "CAP. 21",
+                  "mediafireUrl": "https://www.mediafire.com/file/cb0csanu9i8ioen/La_Familia_P_Luche_-_Las_cenizas.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_21",
+                  "title": "La Familia P Luche Ludovico in the school",
+                  "epLabel": "CAP. 22",
+                  "mediafireUrl": "https://www.mediafire.com/file/wphxcaalwx0awll/La_Familia_P_Luche_-_Ludovico_in_the_school.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_22",
+                  "title": "La Familia P Luche Ludoviquito es famoso",
+                  "epLabel": "CAP. 23",
+                  "mediafireUrl": "https://www.mediafire.com/file/eifkufdnzirg7dx/La_Familia_P_Luche_-_Ludoviquito_es_famoso.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_23",
+                  "title": "La Familia P Luche Nos vamos de viaje",
+                  "epLabel": "CAP. 24",
+                  "mediafireUrl": "https://www.mediafire.com/file/tocz8jib6biq6h2/La_Familia_P_Luche_-_Nos_vamos_de_viaje.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_24",
+                  "title": "La Familia P Luche Quiero ser comentarista",
+                  "epLabel": "CAP. 25",
+                  "mediafireUrl": "https://www.mediafire.com/file/ra74zomf9uijjo8/La_Familia_P_Luche_-_Quiero_ser_comentarista.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_25",
+                  "title": "La Familia P Luche Recuerdos",
+                  "epLabel": "CAP. 26",
+                  "mediafireUrl": "https://www.mediafire.com/file/byb6zohw7pwlvrj/La_Familia_P_Luche_-_Recuerdos.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_26",
+                  "title": "La Familia P Luche Regalo de aniversario",
+                  "epLabel": "CAP. 27",
+                  "mediafireUrl": "https://www.mediafire.com/file/9d8dvkhucfmxty9/La_Familia_P_Luche_-_Regalo_de_aniversario.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_27",
+                  "title": "La Familia P Luche Ultimo dia de Federica",
+                  "epLabel": "CAP. 28",
+                  "mediafireUrl": "https://www.mediafire.com/file/tf0ynka1f0uwcnt/La_Familia_P_Luche_-_Ultimo_dia_de_Federica.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_28",
+                  "title": "La Familia P Luche Una novia para Don Camerino",
+                  "epLabel": "CAP. 29",
+                  "mediafireUrl": "https://www.mediafire.com/file/0f9931iktl1iu0s/La_Familia_P_Luche_-_Una_novia_para_Don_Camerino.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_29",
+                  "title": "La Familia P Luche Viaje a Cancun",
+                  "epLabel": "CAP. 30",
+                  "mediafireUrl": "https://www.mediafire.com/file/jjnfqfzbdy29tsu/La_Familia_P_Luche_-_Viaje_a_Cancun.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_30",
+                  "title": "La Familia P Luche Vida de solteros",
+                  "epLabel": "CAP. 31",
+                  "mediafireUrl": "https://www.mediafire.com/file/1bicj1q1ckfum1w/La_Familia_P_Luche_-_Vida_de_solteros.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_31",
+                  "title": "La Familia P Luche Video estupido",
+                  "epLabel": "CAP. 32",
+                  "mediafireUrl": "https://www.mediafire.com/file/v2zp7qrcmiaef8r/La_Familia_P_Luche_-_Video_estupido.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_0_32",
+                  "title": "La Familia P Luche Visitas",
+                  "epLabel": "CAP. 33",
+                  "mediafireUrl": "https://www.mediafire.com/file/14dlljhqip4bq4w/La_Familia_P_Luche_-_Visitas.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/xOUwdPoYiASTZcTmHfuWW5hQ1wP.jpg"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 2",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798146789136_1_0",
+                  "title": "La Familia P Luche Amigos por conveniencia",
+                  "epLabel": "CAP. 1",
+                  "mediafireUrl": "https://www.mediafire.com/file/79d7krhkaxwnb3i/La_Familia_P_Luche_-_Amigos_por_conveniencia.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_1",
+                  "title": "La Familia P Luche Carrera de perros",
+                  "epLabel": "CAP. 2",
+                  "mediafireUrl": "https://www.mediafire.com/file/tqmxmjutt49k3ce/La_Familia_P_Luche_-_Carrera_de_perros.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_2",
+                  "title": "La Familia P Luche Cartuchos de esposos",
+                  "epLabel": "CAP. 3",
+                  "mediafireUrl": "https://www.mediafire.com/file/1ofy2hrgj40o4sg/La_Familia_P_Luche_-_Cartuchos_de_esposos.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_3",
+                  "title": "La Familia P Luche Cita a ciegas",
+                  "epLabel": "CAP. 4",
+                  "mediafireUrl": "https://www.mediafire.com/file/q653vj7qc6wzqid/La_Familia_P_Luche_-_Cita_a_ciegas.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_4",
+                  "title": "La Familia P Luche Conductor autodesignado",
+                  "epLabel": "CAP. 5",
+                  "mediafireUrl": "https://www.mediafire.com/file/50d0935vttfqg9u/La_Familia_P_Luche_-_Conductor_autodesignado.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_5",
+                  "title": "La Familia P Luche De regreso al trabajo",
+                  "epLabel": "CAP. 6",
+                  "mediafireUrl": "https://www.mediafire.com/file/oebjb9mps7ogyp5/La_Familia_P_Luche_-_De_regreso_al_trabajo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_6",
+                  "title": "La Familia P Luche Declaracion de amor",
+                  "epLabel": "CAP. 7",
+                  "mediafireUrl": "https://www.mediafire.com/file/7puwrvu42b9p14l/La_Familia_P_Luche_-_Declaracion_de_amor.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_7",
+                  "title": "La Familia P Luche Dia de campo",
+                  "epLabel": "CAP. 8",
+                  "mediafireUrl": "https://www.mediafire.com/file/m4fh68enezk397l/La_Familia_P_Luche_-_Dia_de_campo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_8",
+                  "title": "La Familia P Luche El Dedotes",
+                  "epLabel": "CAP. 9",
+                  "mediafireUrl": "https://www.mediafire.com/file/ygd9kybj9i6tsat/La_Familia_P_Luche_-_El_Dedotes.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_9",
+                  "title": "La Familia P Luche El embargo",
+                  "epLabel": "CAP. 10",
+                  "mediafireUrl": "https://www.mediafire.com/file/v5vb54qfy5as3ic/La_Familia_P_Luche_-_El_embargo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_10",
+                  "title": "La Familia P Luche Guerra de negocios",
+                  "epLabel": "CAP. 11",
+                  "mediafireUrl": "https://www.mediafire.com/file/tcdp52pakt2ppgc/La_Familia_P_Luche_-_Guerra_de_negocios.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_11",
+                  "title": "La Familia P Luche Hogar dulce hogar",
+                  "epLabel": "CAP. 12",
+                  "mediafireUrl": "https://www.mediafire.com/file/wi5mwg0q7mhwmmx/La_Familia_P_Luche_-_Hogar_dulce_hogar.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_12",
+                  "title": "La Familia P Luche Identidad falsa",
+                  "epLabel": "CAP. 13",
+                  "mediafireUrl": "https://www.mediafire.com/file/2df3om0zssw0f38/La_Familia_P_Luche_-_Identidad_falsa.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_13",
+                  "title": "La Familia P Luche La isla",
+                  "epLabel": "CAP. 14",
+                  "mediafireUrl": "https://www.mediafire.com/file/yad044ihpzlqm29/La_Familia_P_Luche_-_La_isla.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_14",
+                  "title": "La Familia P Luche Los papas de Excelsa",
+                  "epLabel": "CAP. 15",
+                  "mediafireUrl": "https://www.mediafire.com/file/w6dbv3bi30c0l6v/La_Familia_P_Luche_-_Los_papas_de_Excelsa.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_15",
+                  "title": "La Familia P Luche Ninos de oro",
+                  "epLabel": "CAP. 16",
+                  "mediafireUrl": "https://www.mediafire.com/file/j3wsf9e7u86f36s/La_Familia_P_Luche_-_Ninos_de_oro.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_16",
+                  "title": "La Familia P Luche Quinceanera",
+                  "epLabel": "CAP. 17",
+                  "mediafireUrl": "https://www.mediafire.com/file/kyem8gnvbq5bv3z/La_Familia_P_Luche_-_Quinceanera.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_17",
+                  "title": "La Familia P Luche Regalo de aniversario",
+                  "epLabel": "CAP. 18",
+                  "mediafireUrl": "https://www.mediafire.com/file/lsios3nfdp47z0l/La_Familia_P_Luche_-_Regalo_de_aniversario.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_18",
+                  "title": "La Familia P Luche Regresen a mis hijos",
+                  "epLabel": "CAP. 19",
+                  "mediafireUrl": "https://www.mediafire.com/file/nc0xizjk6tc7uxb/La_Familia_P_Luche_-_Regresen_a_mis_hijos.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_19",
+                  "title": "La Familia P Luche Reunion escolar",
+                  "epLabel": "CAP. 20",
+                  "mediafireUrl": "https://www.mediafire.com/file/5gbghbk4rjx9fz5/La_Familia_P_Luche_-_Reunion_escolar.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_20",
+                  "title": "La Familia P Luche Se busca un padre",
+                  "epLabel": "CAP. 21",
+                  "mediafireUrl": "https://www.mediafire.com/file/go4uv4cqfo2a384/La_Familia_P_Luche_-_Se_busca_un_padre.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_21",
+                  "title": "La Familia P Luche Secretos de un secuestro",
+                  "epLabel": "CAP. 22",
+                  "mediafireUrl": "https://www.mediafire.com/file/qil98vjogqlnymg/La_Familia_P_Luche_-_Secretos_de_un_secuestro.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_22",
+                  "title": "La Familia P Luche Sueno de telenovela",
+                  "epLabel": "CAP. 23",
+                  "mediafireUrl": "https://www.mediafire.com/file/xesiwqolgt1zdeh/La_Familia_P_Luche_-_Sueno_de_telenovela.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_1_23",
+                  "title": "La Familia P Luche Vamos al cine",
+                  "epLabel": "CAP. 24",
+                  "mediafireUrl": "https://www.mediafire.com/file/7bwnqq8g9t235of/La_Familia_P_Luche_-_Vamos_al_cine.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/mP9SbYmjx0zHzpvXepvp4n4ITMN.jpg"
+                }
+              ]
+            },
+            {
+              "name": "Temporada 3",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798146789136_2_0",
+                  "title": "La Familia P Luche Bibi maneja",
+                  "epLabel": "CAP. 1",
+                  "mediafireUrl": "https://www.mediafire.com/file/dalb01v3iri60ie/La_Familia_P_Luche_-_Bibi_maneja.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_1",
+                  "title": "La Familia P Luche Dia de las Madres",
+                  "epLabel": "CAP. 2",
+                  "mediafireUrl": "https://www.mediafire.com/file/mkh7mpejbmz8lit/La_Familia_P_Luche_-_Dia_de_las_Madres.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_2",
+                  "title": "La Familia P Luche El atraco",
+                  "epLabel": "CAP. 3",
+                  "mediafireUrl": "https://www.mediafire.com/file/q0upka13ptv1my3/La_Familia_P_Luche_-_El_atraco.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_3",
+                  "title": "La Familia P Luche El cumpleanos atrasado de Ludovico",
+                  "epLabel": "CAP. 4",
+                  "mediafireUrl": "https://www.mediafire.com/file/dg0vkoz4pkjevui/La_Familia_P_Luche_-_El_cumpleanos_atrasado_de_Ludovico.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_4",
+                  "title": "La Familia P Luche El funeral del Merengues",
+                  "epLabel": "CAP. 5",
+                  "mediafireUrl": "https://www.mediafire.com/file/d8jldtjajgbib9j/La_Familia_P_Luche_-_El_funeral_del_Merengues.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_5",
+                  "title": "La Familia P Luche El genio bursatil",
+                  "epLabel": "CAP. 6",
+                  "mediafireUrl": "https://www.mediafire.com/file/qcnbkkpnf10xlmk/La_Familia_P_Luche_-_El_genio_bursatil.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_6",
+                  "title": "La Familia P Luche El loco corte de pelo",
+                  "epLabel": "CAP. 7",
+                  "mediafireUrl": "https://www.mediafire.com/file/shoa9w94dclkkou/La_Familia_P_Luche_-_El_loco_corte_de_pelo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_7",
+                  "title": "La Familia P Luche El reencuentro",
+                  "epLabel": "CAP. 8",
+                  "mediafireUrl": "https://www.mediafire.com/file/c4fvdclktta3fzc/La_Familia_P_Luche_-_El_reencuentro.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_8",
+                  "title": "La Familia P Luche El super episodio del super",
+                  "epLabel": "CAP. 9",
+                  "mediafireUrl": "https://www.mediafire.com/file/e4kcws490dzs8ra/La_Familia_P_Luche_-_El_super_episodio_del_super.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_9",
+                  "title": "La Familia P Luche Encuentro casual",
+                  "epLabel": "CAP. 10",
+                  "mediafireUrl": "https://www.mediafire.com/file/w4yeeovdkxg6pgy/La_Familia_P_Luche_-_Encuentro_casual.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_10",
+                  "title": "La Familia P Luche Federica ardiente",
+                  "epLabel": "CAP. 11",
+                  "mediafireUrl": "https://www.mediafire.com/file/0fj2pnlhukc0l5c/La_Familia_P_Luche_-_Federica_ardiente.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_11",
+                  "title": "La Familia P Luche Juego de roles",
+                  "epLabel": "CAP. 12",
+                  "mediafireUrl": "https://www.mediafire.com/file/clrim5dd12io69l/La_Familia_P_Luche_-_Juego_de_roles.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_12",
+                  "title": "La Familia P Luche La boda de Regulo",
+                  "epLabel": "CAP. 13",
+                  "mediafireUrl": "https://www.mediafire.com/file/fe9vfpt4rbnm1wi/La_Familia_P_Luche_-_La_boda_de_Regulo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_13",
+                  "title": "La Familia P Luche La Navidad perfecta",
+                  "epLabel": "CAP. 14",
+                  "mediafireUrl": "https://www.mediafire.com/file/cjjlzuon76lzicn/La_Familia_P_Luche_-_La_Navidad_perfecta.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_14",
+                  "title": "La Familia P Luche Reparaciones",
+                  "epLabel": "CAP. 15",
+                  "mediafireUrl": "https://www.mediafire.com/file/i4x65j8iuivl197/La_Familia_P_Luche_-_Reparaciones.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_15",
+                  "title": "La Familia P Luche Terrible enfermedad",
+                  "epLabel": "CAP. 16",
+                  "mediafireUrl": "https://www.mediafire.com/file/hc8mn6dt3re73c8/La_Familia_P_Luche_-_Terrible_enfermedad.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_16",
+                  "title": "La Familia P Luche Valle del Nabo",
+                  "epLabel": "CAP. 17",
+                  "mediafireUrl": "https://www.mediafire.com/file/qg8a2h8911axn77/La_Familia_P_Luche_-_Valle_del_Nabo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
+                },
+                {
+                  "id": "txt_1798146789136_2_17",
+                  "title": "La Familia P Luche Viva el domingo",
+                  "epLabel": "CAP. 18",
+                  "mediafireUrl": "https://www.mediafire.com/file/hadii8v21ba04b3/La_Familia_P_Luche_-_Viva_el_domingo.mkv/file",
+                  "blurEp": true,
+                  "poster": "https://image.tmdb.org/t/p/w500/2rTluTygcKOXp1mgWb9phofYLXs.jpg"
                 }
               ]
             }
