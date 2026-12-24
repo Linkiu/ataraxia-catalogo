@@ -1772,7 +1772,7 @@ const itemKey = m => {
   if (!m) return '';
   let k = keyMap.get(m);
   if (!k) {
-    k = String(m.id || m.okru || m.embedUrl || m.videoUrl || m.teraUrl || m.title || '');
+    k = String(m.id || m.okru || m.embedUrl || m.videoUrl || m.mediafireUrl || m.teraUrl || m.title || '');
     keyMap.set(m, k);
   }
   return k;
@@ -2037,8 +2037,12 @@ function openDrive(fileId, okruId, embedUrl, videoUrl, restart) {
       frame.src = embedUrl;
     } else if (okruId) {
       frame.src = `https://ok.ru/videoembed/${okruId}?autoplay=1`;
-    } else {
+    } else if (id && !/^(?:txt_|custom_|tera_|tg_)/.test(id)) {
       frame.src = `https://drive.google.com/file/d/${id}/preview`;
+    } else {
+      fs.innerHTML = '<div class="empty" style="margin:auto;padding:24px">No hay fuente de reproducción válida para este título.</div>';
+      attachPlayerControls(null);
+      return;
     }
     
     fs.appendChild(frame);
@@ -2283,7 +2287,30 @@ async function play(m, restart) {
     console.log("No se pudo iniciar pantalla completa automáticamente", e);
   }
   
-  openDrive(m.id, m.okru, m.embedUrl, m.videoUrl, restart);
+  let playVideoUrl = m.videoUrl;
+  const mfSrc = m.mediafireUrl || (playVideoUrl && /mediafire\.com/i.test(playVideoUrl) ? playVideoUrl : '');
+  if (mfSrc) {
+    if (/^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc)) {
+      playVideoUrl = mfSrc;
+    } else if (location.protocol.startsWith('http') && !/netlify\.app$/i.test(location.hostname) && !/github\.io$/i.test(location.hostname)) {
+      playVideoUrl = `/api/mediafire/stream?url=${encodeURIComponent(mfSrc)}`;
+    } else {
+      try {
+        const pr = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(mfSrc)}`);
+        if (pr.ok) {
+          const h = await pr.text();
+          const dm = h.match(/href=["'](https?:\/\/download\d*\.mediafire\.com\/[^"']+)["']/i);
+          if (dm) playVideoUrl = dm[1];
+        }
+      } catch (e) {}
+      if (!playVideoUrl || /mediafire\.com\/file/i.test(playVideoUrl)) {
+        fs.innerHTML = `<div class="empty" style="margin:auto;padding:24px;max-width:420px">Este video está alojado en MediaFire. Para reproducirlo directamente usa la app Ataraxia o el servidor local, o ábrelo aquí:<br><br><a href="${mfSrc}" target="_blank" rel="noopener" style="color:#ffd500;font-weight:700">Abrir enlace en MediaFire</a></div>`;
+        attachPlayerControls(null);
+        return;
+      }
+    }
+  }
+  openDrive(m.id, m.okru, m.embedUrl, playVideoUrl, restart);
 }
 
 function closePlayer() {
