@@ -1390,12 +1390,15 @@ const TABS = [
   ['colecciones', 'Colecciones', '<path d="M5 4v16M10 4v16M14 5l5 15"/>']
 ];
 
+const esMkv = m => Boolean(m && /\.mkv(?:$|\?|\/file)/i.test(m.mediafireUrl || m.videoUrl || m.embedUrl || m.title || ''));
+const nodeSoloMkv = n => { const fl = nodeMoviesFlat(n); return fl.length > 0 && fl.every(esMkv); };
+
 // Todo lo que se muestra sale de "collections": actualizas tu contenido igual que siempre
 const listaPeliculas = () => collections.flatMap(c => [
   ...(c.movies || []).map(m => ({ c, m })),
   ...(c.folders || []).filter(f => f.film).flatMap(f => nodeMoviesFlat(f).map(m => ({ c, m })))
-]);
-const listaSeries = () => collections.flatMap(c => (c.folders || []).map((f, i) => ({ c, f, i })).filter(x => !x.f.film));
+]).filter(x => !isTV || !esMkv(x.m));
+const listaSeries = () => collections.flatMap(c => (c.folders || []).map((f, i) => ({ c, f, i })).filter(x => !x.f.film && (!isTV || !nodeSoloMkv(x.f))));
 
 function pintarNav() {
   const nav = $('nav');
@@ -1680,12 +1683,12 @@ function openCollection(c, push = true, f = null) {
   paintNav();
   grid.innerHTML = '';
   const title = f !== null ? `${c.name} · ${node.name}` : c.name;
-  const fols = node.folders || [];
-  const movs = node.movies || [];
+  const fols = (node.folders || []).map((fo, i) => ({ fo, i })).filter(x => !isTV || !nodeSoloMkv(x.fo));
+  const movs = (node.movies || []).filter(m => !isTV || !esMkv(m));
   const isSingleMovie = fols.length === 0 && movs.length === 1;
   const cards = isSingleMovie
     ? [heroCard(movs[0])]
-    : [...fols.map((_, i) => folderCard(c, [...(f || []), i])), ...movs.map(m => movieCard(m, m.sub))];
+    : [...fols.map(x => folderCard(c, [...(f || []), x.i])), ...movs.map(m => movieCard(m, m.sub))];
   const trail = (f || []).map((_, i) => nodeAt(c, f.slice(0, i)).name).join(' · ');
   const s = section(node.name, cards, f !== null ? trail : countOf(c));
   const gEl = s.querySelector('.grid');
@@ -2290,25 +2293,71 @@ async function play(m, restart) {
   let playVideoUrl = m.videoUrl;
   const mfSrc = m.mediafireUrl || (playVideoUrl && /mediafire\.com/i.test(playVideoUrl) ? playVideoUrl : '');
   if (mfSrc) {
-    if (/^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc)) {
-      playVideoUrl = mfSrc;
-    } else if (location.protocol.startsWith('http') && !/netlify\.app$/i.test(location.hostname) && !/github\.io$/i.test(location.hostname)) {
-      playVideoUrl = `/api/mediafire/stream?url=${encodeURIComponent(mfSrc)}`;
-    } else {
-      try {
-        const pr = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(mfSrc)}`);
-        if (pr.ok) {
-          const h = await pr.text();
-          const dm = h.match(/href=["'](https?:\/\/download\d*\.mediafire\.com\/[^"']+)["']/i);
-          if (dm) playVideoUrl = dm[1];
-        }
-      } catch (e) {}
-      if (!playVideoUrl || /mediafire\.com\/file/i.test(playVideoUrl)) {
-        fs.innerHTML = `<div class="empty" style="margin:auto;padding:24px;max-width:420px">Este video está alojado en MediaFire. Para reproducirlo directamente usa la app Ataraxia o el servidor local, o ábrelo aquí:<br><br><a href="${mfSrc}" target="_blank" rel="noopener" style="color:#ffd500;font-weight:700">Abrir enlace en MediaFire</a></div>`;
-        attachPlayerControls(null);
-        return;
+    let directUrl = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc) ? mfSrc : '';
+    fs.innerHTML = `<div style="margin:auto;padding:26px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center"><h2 style="margin:0;color:#fff">${m.title || 'Reproducir en VLC'}</h2><p id="vlc-st" style="margin:0;color:#aaa6bd">Obteniendo enlace directo de MediaFire...</p><div style="display:flex;flex-direction:column;gap:10px;width:100%"><button id="vlc-go" class="amarillo" style="display:none;width:100%">▶ Reproducir en VLC</button><a id="vlc-dl" target="_blank" rel="noopener" style="display:inline-block;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.15)">⬇ Descargar VLC</a><button id="vlc-close" class="sec" style="width:100%">✕ Cerrar</button></div></div>`;
+    $('vlc-close').onclick = closePlayer;
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    $('vlc-dl').href = isAndroid
+      ? 'https://play.google.com/store/apps/details?id=org.videolan.vlc'
+      : isIOS
+      ? 'https://apps.apple.com/app/vlc-media-player/id650377962'
+      : 'https://www.videolan.org/vlc/';
+
+    if (!directUrl) {
+      for (const px of [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(mfSrc)}`,
+        `https://corsproxy.io/?${encodeURIComponent(mfSrc)}`
+      ]) {
+        try {
+          const pr = await fetch(px);
+          if (pr.ok) {
+            const h = await pr.text();
+            const dm = h.match(/href=["'](https?:\/\/download\d*\.mediafire\.com\/[^"']+)["']/i);
+            if (dm) { directUrl = dm[1]; break; }
+          }
+        } catch (e) {}
       }
     }
+    if (!fs || fs.style.display !== 'flex') return;
+    if (!directUrl) {
+      $('vlc-st').textContent = 'No se pudo obtener el enlace directo automáticamente. Ábrelo en MediaFire para copiar el enlace o usa la app Ataraxia:';
+      const mfBtn = el('a', '', 'Abrir en MediaFire');
+      mfBtn.href = mfSrc; mfBtn.target = '_blank'; mfBtn.rel = 'noopener';
+      mfBtn.style.cssText = 'display:inline-block;padding:12px 18px;border-radius:12px;background:#ffd500;color:#111;text-decoration:none;font-weight:700';
+      $('vlc-go').replaceWith(mfBtn);
+      return;
+    }
+
+    const buildVlcUrl = u => isAndroid
+      ? `intent://${u.replace(/^https?:\/\//i, '')}#Intent;scheme=${u.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
+      : isIOS
+      ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(u)}`
+      : `vlc://${u}`;
+    const vlcUrl = buildVlcUrl(directUrl);
+    const goBtn = $('vlc-go');
+    const stEl = $('vlc-st');
+    goBtn.style.display = 'block';
+    const launchVlc = () => {
+      stEl.textContent = 'Abriendo en VLC... (si no tienes VLC, descárgalo abajo)';
+      const a = document.createElement('a');
+      a.href = vlcUrl;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    goBtn.onclick = launchVlc;
+    const onVis = () => {
+      if (document.hidden) stEl.textContent = '✓ Reproduciendo en VLC. Si regresas, puedes pulsar «Reproducir en VLC» de nuevo.';
+    };
+    document.addEventListener('visibilitychange', onVis);
+    setTimeout(() => {
+      if (stEl.isConnected && !document.hidden) {
+        stEl.textContent = '¿No se abrió VLC? Asegúrate de tenerlo instalado (botón «Descargar VLC») o pulsa «Reproducir en VLC».';
+      }
+    }, 2600);
+    launchVlc();
+    return;
   }
   openDrive(m.id, m.okru, m.embedUrl, playVideoUrl, restart);
 }
