@@ -1711,7 +1711,9 @@ function openSheet(m, push = true) {
     }
   }
   notifyAndroidState(false);
-  const resumed = savedPos(m.id) > 10;
+  const mfSrc = m.mediafireUrl || (m.videoUrl && /mediafire\.com/i.test(m.videoUrl) ? m.videoUrl : '');
+  const isVlcItem = Boolean(mfSrc || esMkv(m));
+  const resumed = !isVlcItem && savedPos(m.id) > 10;
   box.innerHTML = `
     <button id="close" aria-label="Cerrar">✕</button>
     <div class="top">
@@ -1719,17 +1721,41 @@ function openSheet(m, push = true) {
       <div><h2></h2><div class="meta" id="meta">${[m.year, m.duration].filter(Boolean).join(' · ')}</div><div id="rates"></div></div>
     </div>
     <div class="btns">
-      <button id="play">${resumed ? "▶ Reanudar" : "▶ Reproducir"}</button>
+      <button id="play">${isVlcItem ? "▶ Abrir en VLC" : (resumed ? "▶ Reanudar" : "▶ Reproducir")}</button>
       ${resumed ? '<button id="restart" class="sec">↺ Empezar desde el inicio</button>' : ''}
       ${nextOf(m) ? `<button id="nextBtn" class="sec">⏭ Siguiente: ${nextOf(m).title}</button>` : ''}
       <button id="seen" class="sec">${(isSeen(itemKey(m)) || isSeen(m.id)) ? '✕ Quitar marca de visto' : '✓ Marcar como visto'}</button>
     </div>
-    <p></p>
+    <p id="vlc-err" style="display:none;color:#ffb4c0;font-size:.9rem;margin:6px 0"></p>
+    <p id="plot-p"></p>
     <div class="sub" id="extra"></div>`;
   box.querySelector('h2').textContent = m.title;
-  box.querySelector('p').textContent = m.info;
+  $('plot-p').textContent = m.info;
   $('close').onclick = closeSheet;
-  $('play').onclick = () => play(m, false);
+  $('play').onclick = () => {
+    if (!isVlcItem) return play(m, false);
+    const directUrl = /^https?:\/\/download\d*\.mediafire\.com\//i.test(mfSrc || m.videoUrl || '')
+      ? (mfSrc || m.videoUrl) : '';
+    if (!directUrl) {
+      const err = $('vlc-err');
+      err.textContent = 'Error: este enlace requiere la app Ataraxia o el servidor local.';
+      err.style.display = 'block';
+      return;
+    }
+    setContinueItem(m);
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const vlcUrl = isAndroid
+      ? `intent://${directUrl.replace(/^https?:\/\//i, '')}#Intent;scheme=${directUrl.startsWith('https') ? 'https' : 'http'};package=org.videolan.vlc;type=video/*;end`
+      : isIOS
+      ? `vlc-x-callback://x-callback-url/stream?url=${encodeURIComponent(directUrl)}`
+      : `vlc://${directUrl}`;
+    const a = document.createElement('a');
+    a.href = vlcUrl;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
   if (resumed) $('restart').onclick = () => play(m, true);
   if (nextOf(m) && $('nextBtn')) $('nextBtn').onclick = () => { setSeen(m, true); play(nextOf(m), false); };
   $('seen').onclick = () => { const cur = isSeen(itemKey(m)) || isSeen(m.id); setSeen(m, !cur); openSheet(m, false); };
@@ -1751,7 +1777,7 @@ function openSheet(m, push = true) {
       if (d.Metascore && d.Metascore !== 'N/A') r += `<span class="rate">Ⓜ ${d.Metascore}</span>`;
       const ratesEl = $('rates');
       if (ratesEl) ratesEl.innerHTML = r;
-      const pEl = box.querySelector('p');
+      const pEl = $('plot-p');
       if (d.Plot && d.Plot !== 'N/A' && (!m.info || /^Película de la sección/i.test(m.info)) && pEl) pEl.textContent = d.Plot;
       const extraEl = $('extra');
       if (extraEl) extraEl.innerHTML = `<b>Género:</b> ${d.Genre}<br><b>Director:</b> ${d.Director}<br><b>Reparto:</b> ${d.Actors}`;
