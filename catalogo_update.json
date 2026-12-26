@@ -1,5 +1,5 @@
 {
-  "version": 1798224424,
+  "version": 1798304977,
   "carpetas": [
     {
       "id": 0,
@@ -13782,8 +13782,54 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Harry Potter",
+          "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+          "cover": "https://image.tmdb.org/t/p/w500/zy6sHYOk3o46jZ0h1AVdpHNV9xD.jpg",
+          "film": false,
+          "blurEpisodes": true,
+          "movies": [],
+          "folders": [
+            {
+              "name": "Temporada 1",
+              "color": "linear-gradient(135deg,#5b2a86,#110d1b)",
+              "cover": "https://image.tmdb.org/t/p/w500/lD5kxwP2FjtHxYnEAGkVbCaUFkd.jpg",
+              "season": true,
+              "film": false,
+              "blurEpisodes": true,
+              "movies": [
+                {
+                  "id": "txt_1798304870479_0_0",
+                  "title": "El niño que sobrevivió",
+                  "imdb": "",
+                  "year": "",
+                  "duration": "",
+                  "poster": "https://image.tmdb.org/t/p/w500/lD5kxwP2FjtHxYnEAGkVbCaUFkd.jpg",
+                  "info": "",
+                  "blurEp": true,
+                  "epLabel": "CAP. 1",
+                  "mediafireUrl": "https://www.mediafire.com/file/ysxn7k56motg9we/Harry_Potter_2026_Serie_T01_E01_4K.mkv/file",
+                  "group": "SERIES · Harry Potter · Temporada 1"
+                },
+                {
+                  "id": "txt_1798304870479_0_1",
+                  "title": "El sombrero seleccionador",
+                  "imdb": "",
+                  "year": "",
+                  "duration": "",
+                  "poster": "https://image.tmdb.org/t/p/w500/lD5kxwP2FjtHxYnEAGkVbCaUFkd.jpg",
+                  "info": "",
+                  "blurEp": true,
+                  "epLabel": "CAP. 2",
+                  "mediafireUrl": "https://www.mediafire.com/file/9zoheb9xqiab786/Harry_Potter_2026_Serie_T01_E02_4K.mkv/file"
+                }
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "movies": []
     },
     {
       "name": "Acción",
