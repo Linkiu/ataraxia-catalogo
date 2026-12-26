@@ -2732,7 +2732,7 @@ function hideSplash() {
 
 async function syncStaticFromGitHub() {
   try {
-    const r = await fetch('https://raw.githubusercontent.com/Linkiu/ataraxia-catalogo/main/catalogo_update.json', { cache: 'no-store' });
+    const r = await fetch('https://raw.githubusercontent.com/Linkiu/ataraxia-catalogo/main/catalogo_update.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     const data = await r.json();
     if (!data || !Array.isArray(data.collections) || !data.collections.length) return;
@@ -2742,7 +2742,9 @@ async function syncStaticFromGitHub() {
     data.collections.forEach(c => {
       nodeMoviesFlat(c).forEach(m => {
         const mk = itemKey(m);
-        if (!allMovies.some(x => itemKey(x) === mk)) allMovies.push(m);
+        const idx = allMovies.findIndex(x => itemKey(x) === mk);
+        if (idx >= 0) allMovies[idx] = m;
+        else allMovies.push(m);
       });
     });
     indexCatalog();
