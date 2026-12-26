@@ -128,6 +128,8 @@
   .fs-hud{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:10px;align-items:center;transition:opacity .25s ease}
   .fs-hud.hide{opacity:0}
   .fs-hud.hide:hover,.fs-hud.hide:focus-within{opacity:1}
+  body.tv .fs-hud{flex-wrap:wrap;justify-content:flex-end}
+  body.tv .fs-hud button{padding:10px 16px;border-radius:12px;background:rgba(15,13,24,.92);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:.95rem;font-weight:700;min-height:44px;width:auto}
   #hls-btn,#fs-toggle{width:42px;height:42px;padding:0;border-radius:50%;background:rgba(15,13,24,.75);color:#fff;border:1px solid var(--line);font-size:1.15rem;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
   #hls-menu{position:absolute;top:64px;right:14px;z-index:6;width:240px;padding:14px;border-radius:16px;background:rgba(17,15,28,.95);border:1px solid var(--line);display:none;flex-direction:column;gap:10px;backdrop-filter:blur(12px)}
   #hls-menu label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mut)}
@@ -1746,7 +1748,7 @@ function openSheet(m, push = true) {
     <div class="btns">
       ${isVlcItem
         ? `<a id="play" href="#" style="display:block;text-align:center;padding:13px 18px;border-radius:12px;background:#ffd500;color:#111;text-decoration:none;font-weight:700">${mfSrc ? '⏳ Preparando VLC...' : '▶ Abrir en VLC'}</a>`
-        : `<button id="play">${resumed ? "▶ Reanudar" : "▶ Reproducir"}</button>`}
+        : `<button id="play">${resumed ? "▶ Reanudar" : "▶ Reproducir"}</button>${m.altUrl ? '<button id="play-alt" class="sec">▶ Servidor 2</button>' : ''}`}
       ${isVlcItem && !isMobile ? '<button id="vlc-m3u" class="sec" style="display:none">📄 Abrir con archivo .m3u (VLC)</button><button id="vlc-copy" class="sec" style="display:none">📋 Copiar enlace para VLC</button>' : ''}
       ${resumed ? '<button id="restart" class="sec">↺ Empezar desde el inicio</button>' : ''}
       ${nextOf(m) ? `<button id="nextBtn" class="sec">⏭ Siguiente: ${nextOf(m).title}</button>` : ''}
@@ -1760,6 +1762,7 @@ function openSheet(m, push = true) {
   $('close').onclick = closeSheet;
   if (!isVlcItem) {
     $('play').onclick = () => play(m, false);
+    if ($('play-alt')) $('play-alt').onclick = () => play(m, false, true);
   } else {
     const playLink = $('play');
     const err = $('vlc-err');
@@ -2188,14 +2191,34 @@ function srtToVtt(srt) {
   return 'WEBVTT\n\n' + srt.replace(/\r+/g, '').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
 }
 
+let activeAlt = false;
+
+function altSourceObj(m, altUrl) {
+  const u = String(altUrl || '').trim();
+  const base = { id: m.id, title: m.title };
+  const okm = u.match(/ok\.ru\/(?:video|videoembed)\/(\d+)/i);
+  if (okm) return { ...base, okru: okm[1] };
+  if (/mediafire\.com/i.test(u)) return { ...base, mediafireUrl: u };
+  if (/\.(?:mp4|m3u8|mkv|webm)(?:\?|$)/i.test(u)) return { ...base, videoUrl: u };
+  const dm = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) || u.match(/drive\.google\.com.*[?&]id=([a-zA-Z0-9_-]+)/i);
+  if (dm) return { ...base, id: dm[1] };
+  return { ...base, embedUrl: u };
+}
+
 function attachPlayerControls(v) {
   const hud = el('div', 'fs-hud');
-  const fsBtn = el('button', '', isFullscreen() ? '⤡' : '⛶');
-  fsBtn.id = 'fs-toggle';
-  fsBtn.title = isFullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa';
-  fsBtn.onclick = e => { e.stopPropagation(); toggleFullscreen(); resetHudTimer(); };
+  const endBtn = el('button', '', isTV ? '✕ Cerrar' : (isFullscreen() ? '⤡' : '⛶'));
+  endBtn.id = isTV ? 'fs-close' : 'fs-toggle';
+  endBtn.title = isTV ? 'Cerrar reproductor' : (isFullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa');
+  endBtn.onclick = e => { e.stopPropagation(); if (isTV) closePlayer(); else { toggleFullscreen(); resetHudTimer(); } };
   const curItem = allMovies.find(x => itemKey(x) === current || x.id === current);
   const curNx = nextOf(curItem);
+  if (curItem && curItem.altUrl) {
+    const srvBtn = el('button', '', activeAlt ? '⇄ Servidor 1' : '⇄ Servidor 2');
+    srvBtn.id = 'fs-srv';
+    srvBtn.onclick = e => { e.stopPropagation(); play(curItem, false, !activeAlt); };
+    hud.appendChild(srvBtn);
+  }
   if (curItem && curNx) {
     const nextHudBtn = el('button', '', '⏭ Siguiente');
     nextHudBtn.id = 'fs-next';
@@ -2311,13 +2334,31 @@ function attachPlayerControls(v) {
       window._hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, renderMenu);
       window._hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, renderMenu);
     }
-    hud.append(btn, fsBtn);
-    fs.append(hud, menu);
-    if (isTV) setTimeout(() => v.focus(), 60);
+    if (isTV) {
+      const rwBtn = el('button', '', '⏪ -15s');
+      const ppBtn = el('button', '', v.paused ? '▶ Reproducir' : '⏸ Pausar');
+      const ffBtn = el('button', '', '⏩ +15s');
+      const syncPP = () => { ppBtn.textContent = v.paused ? '▶ Reproducir' : '⏸ Pausar'; };
+      rwBtn.onclick = e => { e.stopPropagation(); v.currentTime = Math.max(0, v.currentTime - 15); resetHudTimer(); };
+      ppBtn.onclick = e => { e.stopPropagation(); if (v.paused) v.play(); else v.pause(); syncPP(); resetHudTimer(); };
+      ffBtn.onclick = e => { e.stopPropagation(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 15); resetHudTimer(); };
+      v.addEventListener('play', syncPP);
+      v.addEventListener('pause', syncPP);
+      hud.prepend(rwBtn, ppBtn, ffBtn);
+      hud.append(btn, endBtn);
+      fs.append(hud, menu);
+      setTimeout(() => ppBtn.focus(), 60);
+    } else {
+      hud.append(btn, endBtn);
+      fs.append(hud, menu);
+    }
   } else {
-    hud.append(fsBtn);
+    hud.append(endBtn);
     fs.append(hud);
-    if (isTV) setTimeout(() => fsBtn.focus(), 60);
+    if (isTV) {
+      const first = hud.querySelector('button');
+      if (first) setTimeout(() => first.focus(), 60);
+    }
   }
 
   const onAct = () => resetHudTimer();
@@ -2357,8 +2398,10 @@ function offerNext(next) {
   fs.appendChild(panel);
 }
 
-async function play(m, restart) {
-  if (m.teraUrl && !m.videoUrl && !m.embedUrl) {
+async function play(m, restart, useAlt = false) {
+  activeAlt = Boolean(useAlt && m.altUrl);
+  const srcItem = activeAlt ? altSourceObj(m, m.altUrl) : m;
+  if (!activeAlt && m.teraUrl && !m.videoUrl && !m.embedUrl) {
     return playTeraItem(m, restart);
   }
   clearPlayer();
@@ -2373,21 +2416,22 @@ async function play(m, restart) {
   sheet.style.display = "none";
   fs.style.display = "flex";
   
-  // Forzar pantalla completa y rotación para TODOS los reproductores (Drive y Ok.ru)
-  // Esto asegura que la barra de URL y los controles nativos del navegador desaparezcan
-  try {
-    if (fs.requestFullscreen) {
-      await fs.requestFullscreen();
-    } else if (fs.webkitRequestFullscreen) {
-      await fs.webkitRequestFullscreen();
+  // En PC/móvil forzar pantalla completa y rotación; en TV la app ya corre a pantalla completa
+  if (!isTV) {
+    try {
+      if (fs.requestFullscreen) {
+        await fs.requestFullscreen();
+      } else if (fs.webkitRequestFullscreen) {
+        await fs.webkitRequestFullscreen();
+      }
+      try { await screen.orientation.lock("landscape"); } catch (e) {}
+    } catch (e) {
+      console.log("No se pudo iniciar pantalla completa automáticamente", e);
     }
-    try { await screen.orientation.lock("landscape"); } catch (e) {}
-  } catch (e) {
-    console.log("No se pudo iniciar pantalla completa automáticamente", e);
   }
   
-  let playVideoUrl = m.videoUrl;
-  const mfSrc = m.mediafireUrl || (playVideoUrl && /mediafire\.com/i.test(playVideoUrl) ? playVideoUrl : '');
+  let playVideoUrl = srcItem.videoUrl;
+  const mfSrc = srcItem.mediafireUrl || (playVideoUrl && /mediafire\.com/i.test(playVideoUrl) ? playVideoUrl : '');
   if (mfSrc) {
     fs.innerHTML = `<div style="margin:auto;padding:24px;text-align:center;color:#aaa6bd">Cargando video...</div>`;
     const directUrl = await resolveMediaFireDirect(mfSrc);
@@ -2398,7 +2442,7 @@ async function play(m, restart) {
     }
     playVideoUrl = directUrl;
   }
-  openDrive(m.id, m.okru, m.embedUrl, playVideoUrl, restart);
+  openDrive(srcItem.id, srcItem.okru, srcItem.embedUrl, playVideoUrl, restart);
 }
 
 function closePlayer() {
